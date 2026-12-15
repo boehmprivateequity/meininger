@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meininger goes Digital</title>
+<meta name="description" content="Meininger goes Digital – vom Verlag zum Portal für alles rund um den Wein.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bordeaux:#940040; --bordeaux-dark:#6e0030; --rose:#b84d6f; --green:#156539; --coral:#EE5646;
+  --gold:#c9a24a; --ink:#1d1d1f; --ink-2:#6e6e73; --paper:#ffffff; --mist:#f5f5f7; --night:#0b0b0d;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ---------- Menü (Apple-Stil) ---------- */
+.nav{position:sticky;top:0;z-index:50;height:52px;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav .wrap{max-width:1280px;display:flex;align-items:center;height:100%;gap:28px}
+.brand{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.brand b{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--bordeaux);letter-spacing:.01em}
+.brand span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,var(--bordeaux),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:18px;margin-left:auto;font-size:13px}
+.links a{white-space:nowrap;color:#333;opacity:.85;transition:opacity .2s}
+.links a:hover{opacity:1;color:var(--bordeaux)}
+.links a small{color:var(--ink-2);margin-right:4px;font-variant-numeric:tabular-nums}
+.tools{display:flex;align-items:center;gap:10px}
+.shop{font-size:13px;font-weight:500;background:var(--bordeaux);color:#fff;padding:6px 14px;border-radius:999px;transition:background .2s}
+.shop:hover{background:var(--bordeaux-dark)}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;font:500 13px var(--sans);color:var(--ink);background:rgba(0,0,0,.05);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.lang-btn:hover{background:rgba(0,0,0,.09)}
+.lang-btn svg{width:15px;height:15px}
+.lang-menu{position:absolute;right:0;top:40px;min-width:190px;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.14);padding:6px;display:none}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:flex;justify-content:space-between;width:100%;font:14px var(--sans);color:var(--ink);background:none;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;text-align:left}
+.lang-menu button:hover{background:var(--mist)}
+.lang-menu button[aria-checked="true"]{color:var(--bordeaux);font-weight:600}
+.lang-menu button[aria-checked="true"]::after{content:"✓"}
+.lang-menu em{font-style:normal;color:var(--ink-2);font-size:12px}
+.burger{display:none;background:none;border:0;width:34px;height:34px;cursor:pointer}
+.burger i{display:block;width:18px;height:1.5px;background:var(--ink);margin:5px auto;transition:transform .25s}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:110px 0 90px;background:radial-gradient(1200px 500px at 50% -10%,rgba(238,86,70,.10),transparent 60%),var(--paper)}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1.02;letter-spacing:-.02em;margin:16px 0 20px}
+.grad{background:linear-gradient(90deg,var(--bordeaux) 0%,var(--coral) 55%,var(--green) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(19px,2.4vw,26px);color:var(--ink-2);max-width:720px;margin:0 auto}
+.hero .cta{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:17px;padding:12px 24px;border-radius:999px;transition:transform .2s,background .2s}
+.btn.solid{background:var(--bordeaux);color:#fff}
+.btn.solid:hover{background:var(--bordeaux-dark)}
+.btn.ghost{color:var(--bordeaux);border:1px solid rgba(148,0,64,.35)}
+.btn.ghost:hover{background:rgba(148,0,64,.06)}
+.hero-index{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:64px}
+.hero-index a{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:var(--mist);font-size:14px;color:var(--ink);transition:background .2s}
+.hero-index a:hover{background:#ebebef}
+.hero-index b{font-family:var(--serif);color:var(--bordeaux)}
+
+/* ---------- Abschnitte ---------- */
+.sec{padding:120px 0;position:relative;overflow:hidden}
+.sec-head{display:flex;align-items:flex-start;gap:26px;margin-bottom:56px}
+.num{font-family:var(--serif);font-size:clamp(64px,10vw,120px);line-height:.85;font-weight:500;opacity:.9}
+.sec-head .eyebrow{display:block;margin-bottom:10px}
+.sec h2{font-family:var(--serif);font-size:clamp(34px,5.2vw,60px);line-height:1.06;letter-spacing:-.015em;font-weight:700}
+.sec .intro{font-size:clamp(18px,2vw,22px);max-width:760px;margin-top:18px;opacity:.82}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:48px;font-size:18px;font-weight:500}
+.more::after{content:"›";font-size:22px;line-height:1;transition:transform .2s}
+.more:hover::after{transform:translateX(4px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* 01 Nacht */
+.s1{background:var(--night);color:#f5f5f7}
+.s1 .num,.s1 .eyebrow{color:var(--coral)}
+.s1 .more{color:var(--coral)}
+.morph{margin:10px 0 64px;border-radius:28px;background:radial-gradient(600px 300px at 30% 40%,rgba(148,0,64,.35),transparent 70%),radial-gradient(500px 300px at 80% 60%,rgba(21,101,57,.28),transparent 70%),#111114;border:1px solid rgba(255,255,255,.08);padding:20px}
+.morph svg{width:100%;height:auto}
+.shift{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.shift div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px}
+.shift small{display:block;font-size:13px;color:#a1a1a6}
+.shift strong{display:block;font-size:17px;font-weight:600;margin-top:4px}
+.shift strong::before{content:"→ ";color:var(--coral)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.group{border-radius:var(--r);padding:34px;background:linear-gradient(160deg,rgba(148,0,64,.55),rgba(148,0,64,.15));border:1px solid rgba(255,255,255,.1)}
+.group.b2b{background:linear-gradient(160deg,rgba(21,101,57,.55),rgba(21,101,57,.15))}
+.group h3{font-family:var(--serif);font-size:28px;margin:6px 0 10px}
+.group .tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.group ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.group li{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+
+/* 02 Bordeaux */
+.s2{background:var(--bordeaux);color:#fff}
+.s2 .eyebrow{color:#ffd1cc}
+.s2 .more{color:#fff}
+.mags{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 48px}
+.mags span{font-family:var(--serif);font-size:17px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);position:relative}
+.mags span::after{content:"digital";font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;padding:2px 6px;border-radius:6px;background:#fff;color:var(--bordeaux);vertical-align:2px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:rgba(255,255,255,.1);border-radius:var(--r);padding:30px;border:1px solid rgba(255,255,255,.14)}
+.feat .ico{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--bordeaux);display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+.feat h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.feat p{font-size:15px;opacity:.85}
+.bignum{display:flex;gap:48px;flex-wrap:wrap;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.2)}
+.bignum b{display:block;font-family:var(--serif);font-size:52px;line-height:1}
+.bignum span{font-size:15px;opacity:.8}
+
+/* 03 Hellgrau */
+.s3{background:var(--mist)}
+.s3 .num,.s3 .eyebrow{color:var(--bordeaux)}
+.s3 .more{color:var(--bordeaux)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{aspect-ratio:1/1;background:#fff;border-radius:var(--r);padding:30px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;position:relative}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.tile .ico{font-size:34px;margin-bottom:auto}
+.tile h3{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.tile p{font-size:15px;color:var(--ink-2)}
+.tile .order{margin-top:14px;font-size:14px;font-weight:500;color:var(--bordeaux)}
+.tile .order::after{content:" ›"}
+.tile.hot{background:linear-gradient(150deg,var(--bordeaux),#c0274f 70%,var(--coral));color:#fff}
+.tile.hot p{color:rgba(255,255,255,.85)}
+.tile.hot .order{color:#fff}
+.badge{position:absolute;top:24px;right:24px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#fff;color:var(--bordeaux)}
+.tile:not(.hot) .badge{background:var(--mist)}
+.shopbar{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border-radius:var(--r);padding:26px 30px}
+.shopbar p{font-size:19px;font-weight:600}
+.shopbar p span{display:block;font-size:15px;font-weight:400;color:var(--ink-2)}
+
+/* 04 Grün */
+.s4{background:var(--green);color:#fff}
+.s4 .eyebrow{color:#bfe8cf}
+.s4 .more{color:#fff}
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ev{border-radius:18px;padding:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);min-height:150px;display:flex;flex-direction:column}
+.ev small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.ev h3{font-family:var(--serif);font-size:21px;line-height:1.2;margin-top:6px}
+.ev p{font-size:14px;opacity:.8;margin-top:auto;padding-top:12px}
+.hybrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.hybrid div{border-top:2px solid rgba(255,255,255,.35);padding-top:16px}
+.hybrid h4{font-size:18px;font-weight:600}
+.hybrid p{font-size:15px;opacity:.82;margin-top:4px}
+
+/* 04 Magazine – weiß */
+.sm{background:var(--paper)}
+.sm .num,.sm .eyebrow,.sm .more{color:var(--bordeaux)}
+.sub-h{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 18px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cover{min-width:0;overflow-wrap:anywhere;aspect-ratio:3/4;border-radius:16px;padding:22px;display:flex;flex-direction:column;color:#fff;background:linear-gradient(165deg,var(--c1),var(--c2));box-shadow:0 14px 30px rgba(0,0,0,.12);transition:transform .3s}
+.cover:hover{transform:translateY(-6px) rotate(-.6deg)}
+.cover small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.cover h3{font-family:var(--serif);font-size:25px;line-height:1.1;margin-top:8px}
+.cover p{margin-top:auto;font-size:14px;opacity:.9;border-top:1px solid rgba(255,255,255,.3);padding-top:12px}
+.specials{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 64px}
+.specials span{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--mist)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--mist);border-radius:var(--r);padding:34px}
+.panel h3{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.panel>p{color:var(--ink-2);margin-bottom:18px}
+.rows{list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid rgba(0,0,0,.08);font-size:15px}
+.rows li span{color:var(--ink-2);text-align:right}
+.panel.nl{background:linear-gradient(160deg,#1d1d1f,#3a0a20);color:#fff}
+.panel.nl>p,.panel.nl .rows li span{color:#c7c7cc}
+.panel.nl .rows li{border-color:rgba(255,255,255,.12)}
+.panel.nl .btn{margin-top:20px}
+
+/* 05 Awards – Wein-dunkel mit Gold */
+.sa{background:radial-gradient(900px 500px at 80% 0%,rgba(201,162,74,.18),transparent 60%),#2a0614;color:#fff}
+.sa .num,.sa .eyebrow,.sa .more{color:var(--gold)}
+.mv{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(201,162,74,.3);border-radius:28px;padding:44px}
+.mv h3{font-family:var(--serif);font-size:44px;letter-spacing:.04em}
+.mv p{opacity:.85;margin-top:10px;font-size:17px}
+.medal{width:100%;max-width:300px;margin:0 auto}
+.now{margin-top:22px;display:inline-grid;grid-template-columns:auto auto;gap:4px 18px;font-size:14px;background:rgba(201,162,74,.12);border-radius:14px;padding:16px 20px}
+.now b{grid-column:1/-1;color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.now span:nth-of-type(odd){opacity:.7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0}
+.step{border-radius:18px;padding:22px;background:rgba(255,255,255,.06)}
+.step i{font-style:normal;font-family:var(--serif);font-size:30px;color:var(--gold)}
+.step h4{font-size:17px;margin:6px 0 4px}
+.step p{font-size:14px;opacity:.78}
+.awards{display:flex;flex-wrap:wrap;gap:8px}
+.awards span{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,162,74,.45)}
+
+/* 06 Insights – Koralle hell */
+.si{background:#fff1ee}
+.si .num,.si .eyebrow,.si .more{color:#c23a2b}
+.name-alt{font-size:14px;color:var(--ink-2);margin-top:12px}
+.name-alt b{color:var(--ink)}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc div{background:#fff;border-radius:var(--r);padding:32px}
+.svc .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(140deg,var(--coral),var(--bordeaux));margin-bottom:18px}
+.svc h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.svc p{color:var(--ink-2);font-size:15px}
+.svc ul{margin:12px 0 0 18px;font-size:14px;color:var(--ink)}
+.flow3{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:44px 0 22px}
+.flow3 span{font-family:var(--serif);font-size:clamp(24px,3.6vw,40px);font-weight:700}
+.flow3 em{font-style:normal;font-size:28px;color:var(--coral)}
+.save{text-align:center;background:var(--bordeaux);color:#fff;border-radius:var(--r);padding:26px;font-size:19px}
+.save b{font-family:var(--serif);font-size:26px;display:block}
+
+/* 07 Unternehmen – Elfenbein */
+.su{background:#fbf7f2}
+.su .num,.su .eyebrow,.su .more{color:var(--bordeaux)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin:20px 0 56px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:linear-gradient(90deg,var(--bordeaux),var(--coral),var(--green));border-radius:3px}
+.era{padding-right:28px;position:relative}
+.era .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:22px;font-weight:700;position:relative;box-shadow:0 0 0 6px #fbf7f2}
+.era:nth-child(1) .dot{background:var(--bordeaux)}
+.era:nth-child(2) .dot{background:var(--coral)}
+.era:nth-child(3) .dot{background:var(--green)}
+.era small{display:block;margin-top:20px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.era h3{font-family:var(--serif);font-size:30px;margin:4px 0 8px}
+.era p{font-size:15px;color:#3a3a3c}
+.family{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:#fff;border-radius:var(--r);padding:40px}
+.family h3{font-family:var(--serif);font-size:32px;line-height:1.15}
+.family p{color:#3a3a3c;margin-bottom:12px}
+.todo{background:#fff3c4;border-radius:4px;padding:0 4px;font-size:.92em}
+
+/* Footer */
+footer{background:var(--mist);color:var(--ink-2);font-size:12px;padding:34px 0 46px;border-top:1px solid rgba(0,0,0,.06)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:var(--serif);color:var(--bordeaux);font-size:15px}
+
+/* Responsive */
+@media (max-width:1180px){
+  .links{display:none}
+  .burger{display:block;margin-left:auto}
+  .nav.open .links{display:flex;flex-direction:column;position:absolute;top:52px;left:0;right:0;background:rgba(255,255,255,.97);padding:14px 22px 22px;gap:0;border-bottom:1px solid rgba(0,0,0,.08)}
+  .nav.open .links a{padding:12px 0;font-size:17px;border-bottom:1px solid rgba(0,0,0,.06)}
+  .nav.open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+  .nav.open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+  .shift,.events{grid-template-columns:repeat(2,1fr)}
+  .feats,.tiles,.shelf,.steps{grid-template-columns:repeat(2,1fr)}
+  .mv,.family{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .sec{padding:84px 0}
+  .sec-head{flex-direction:column;gap:12px}
+  .groups,.feats,.tiles,.hybrid,.duo,.svc,.steps,.timeline{grid-template-columns:1fr}
+  .timeline::before{display:none}
+  .cover{padding:16px}
+  .family{gap:18px}
+  .family h3{font-size:25px;overflow-wrap:anywhere}
+  .cover h3{font-size:18px}
+  .cover p{font-size:12px}
+  .era{padding:0 0 28px}
+  .mv,.family,.panel{padding:26px}
+  .tile{aspect-ratio:auto;min-height:230px}
+  .shop{display:none}
+  .lang-btn .lname{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .morph *{animation:none!important}
+}
+/* Grafik-Animationen */
+@keyframes drift{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:.15}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes flow{to{stroke-dashoffset:-40}}
+
+/* ===== Farbschema: 00 weiß · 01 rot · 02 weiß · 03 rot · 04 weiß · 05 rot · 06 weiß · 07 rot ===== */
+.red{background:var(--rose)!important;color:#fff}
+.red .num,.red .eyebrow,.red .more{color:#ffd1cc!important}
+.white{background:var(--paper)!important;color:var(--ink)}
+.white .num,.white .eyebrow,.white .more{color:var(--bordeaux)!important}
+
+/* 01 Menschen zusammen – rot */
+.vase{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:16px 0 80px}
+.vase svg{width:100%;max-width:440px;margin:0 auto;border-radius:28px;overflow:hidden}
+.drink-label{font-family:var(--serif);font-size:clamp(28px,4vw,46px);line-height:1.15;font-weight:600}
+.drink-label .cyc{display:block;color:#ffd1cc;min-height:1.2em;transition:opacity .35s}
+.drink-note{margin-top:16px;font-size:17px;opacity:.85;max-width:430px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pillar{border-top:1px solid rgba(255,255,255,.35);padding-top:20px}
+.pillar small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.pillar b{font-family:var(--serif);font-size:34px;display:block;margin:6px 0 8px}
+.pillar p{font-size:15px;opacity:.88}
+.middle{margin:90px 0 80px;text-align:center}
+.middle h3{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:1}
+.middle p{opacity:.88;margin-top:12px;font-size:clamp(18px,2vw,22px)}
+.scale{position:relative;max-width:640px;margin:40px auto 0;height:64px}
+.scale::before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.12),#fff 50%,rgba(255,255,255,.12))}
+.scale span{position:absolute;top:40px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.scale span:nth-child(1){left:0}
+.scale span:nth-child(2){left:50%;transform:translateX(-50%);opacity:1;font-weight:700}
+.scale span:nth-child(3){right:0}
+.scale i{position:absolute;left:50%;top:9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:28px}
+.how .ico{font-size:22px}
+.how h4{font-size:19px;font-weight:600;margin:10px 0 6px}
+.how p{font-size:15px;opacity:.85}
+.sz .groups{margin-top:18px}
+.sz .group{padding:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.sz .group.b2b{background:rgba(0,0,0,.16)}
+.responsible{margin-top:30px;font-size:13px;opacity:.65}
+
+/* 01 auf weißem Grund */
+.s0.white .plus{color:var(--ink);background:var(--mist);border-color:rgba(0,0,0,.08)}
+.s0.white .plus:hover,.s0.white .plus[aria-expanded="true"]{background:#f6dde5}
+.s0.white .plus i{background:var(--bordeaux)}
+.s0.white .plus i::before,.s0.white .plus i::after{background:#fff}
+.s0.white .pop{border:1px solid rgba(0,0,0,.06);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.s0.white .one-head p,.s0.white .side-h small{color:var(--ink-2)}
+.s0.white .side-h h2{color:var(--bordeaux)}
+.s0.white .btn.light{background:var(--bordeaux);color:#fff}
+.s0.white .btn.light:hover{background:var(--bordeaux-dark)}
+.s0.white .btn.ghostw{color:var(--bordeaux);border-color:var(--bordeaux)}
+.s0.white .btn.ghostw:hover{background:#f6dde5}
+.s0.white .h-flow{stroke:rgba(184,77,111,.55)}
+.s0.white .h-arw{fill:var(--rose)}
+.s0.white .h-ftx{fill:var(--ink-2);opacity:1}
+.s0.white .h-dot{fill:var(--rose)}
+.s0.white .h-orb{stroke:rgba(184,77,111,.35)}
+.s0.white .h-ico{fill:#fff;stroke:rgba(184,77,111,.35);stroke-width:1.2}
+.s0.white .h-halo{fill:#f6dde5}
+.s0.white .h-disc{fill:var(--bordeaux)}
+.s0.white .h-t1{fill:#fff}
+.s0.white .h-t2{fill:#ffd1cc}
+/* ----- Abschnitte passen sich der Farbe an (Klasse .red oder .white) ----- */
+/* Leistungen */
+.s3.white .tile{background:var(--mist)}
+.s3.white .tile.hot{background:linear-gradient(150deg,var(--bordeaux),var(--rose))}
+.s3.white .tile:not(.hot) .badge{background:#fff}
+.s3.white .shopbar{background:var(--mist)}
+.s3.red .tile.hot{background:linear-gradient(150deg,#1d1d1f,#3a0a20)}
+.s3.red .tile.hot .badge{color:#1d1d1f}
+/* Magazine */
+.sm.red .sub-h{color:#ffd1cc}
+.sm.red .cover{box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.sm.red .cover:first-child{--c1:#3a0a20!important;--c2:#12020a!important}
+.sm.red .specials span{background:rgba(255,255,255,.12)}
+.sm.red .panel{background:#fff;color:var(--ink)}
+.sm.red .panel.nl{background:linear-gradient(160deg,#1d1d1f,#3a0a20);color:#fff}
+/* Awards (Gold bleibt Akzent) */
+.sa.white{background:radial-gradient(900px 500px at 80% 0%,rgba(201,162,74,.16),transparent 60%),#fff!important;color:var(--ink)}
+.sa.white .mv{background:var(--mist);border-color:rgba(201,162,74,.5)}
+.sa.white .mv .eyebrow,.sa.white .now b,.sa.white .step i{color:#8a6a2a!important}
+.sa.white .now{background:#fff}
+.sa.white .step{background:var(--mist)}
+.sa.white .sub-h{color:var(--ink-2)}
+.sa.white .awards span{border-color:rgba(138,106,42,.45)}
+.sa.red{background:radial-gradient(900px 500px at 80% 0%,rgba(201,162,74,.28),transparent 60%),var(--rose)!important}
+.sa.red .num,.sa.red .eyebrow{color:#ffe3a8!important}
+.sa.red .mv{background:rgba(0,0,0,.14)}
+.sa.red .step{background:rgba(255,255,255,.1)}
+.sa.red .sub-h{color:#ffe3a8}
+/* Insights */
+.si.red .svc div{background:#fff;color:var(--ink)}
+.si.red .flow3 em{color:#ffd1cc}
+.si.red .save{background:#fff;color:var(--bordeaux)}
+.si.white .svc div{background:var(--mist)}
+/* Unternehmen */
+.su.white .family{background:var(--mist)}
+.su.white .era .dot{box-shadow:0 0 0 6px #fff}
+.su.red .intro{opacity:.9}
+.su.red .timeline::before{background:linear-gradient(90deg,#fff,#ffd1cc,#9be2b6)}
+.su.red .era .dot{background:#fff!important;color:var(--bordeaux);box-shadow:0 0 0 6px var(--rose)}
+.su.red .era small{color:#ffd1cc}
+.su.red .era p{color:rgba(255,255,255,.88)}
+/* Events */
+.s4.red .ev{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+.s4.red .ev small{color:#ffd1cc;opacity:1}
+.s4.red .hybrid div{border-color:rgba(255,255,255,.4)}
+.s4.white .ev{background:var(--mist);border-color:transparent}
+.s4.white .ev small{color:var(--green);opacity:1}
+.s4.white .hybrid div{border-color:var(--bordeaux)}
+
+/* ----- 02 Community (weiß) ----- */
+.net{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-bottom:80px}
+.net svg{width:100%;max-width:480px;margin:0 auto}
+.net svg .ln{stroke:rgba(148,0,64,.25);stroke-width:1.2;stroke-dasharray:3 6;animation:flow 2.4s linear infinite}
+.net svg .ring{stroke:rgba(0,0,0,.07);fill:none}
+.net svg .nd{fill:#fff;stroke:rgba(148,0,64,.35);stroke-width:1.5;transition:fill .3s}
+.net svg g.node:hover .nd{fill:#ffe3e0}
+.net svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12.5px;fill:#1d1d1f;text-anchor:middle}
+.net svg .pulse{fill:var(--coral)}
+.match{list-style:none}
+.match li{padding:18px 0;border-top:1px solid rgba(0,0,0,.08)}
+.match b{display:block;font-family:var(--serif);font-size:24px;line-height:1.2}
+.match span{font-size:15px;color:var(--ink-2)}
+.finder{background:var(--mist);border-radius:32px;padding:56px 40px 44px}
+.finder h3{font-family:var(--serif);font-size:clamp(30px,4vw,44px);text-align:center;line-height:1.1}
+.sf{padding-top:56px}
+.sf .finder{min-height:calc(100svh - 150px)}
+.finder .fnum{display:block;text-align:center;margin-bottom:10px}
+.finder .lead2{text-align:center;color:var(--ink-2);margin-top:8px}
+.sbar{display:flex;align-items:center;gap:12px;max-width:720px;margin:28px auto 0;background:#fff;border-radius:999px;padding:14px 16px 14px 22px;box-shadow:0 8px 30px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.06)}
+.sbar:focus-within{box-shadow:0 0 0 4px rgba(148,0,64,.15),0 8px 30px rgba(0,0,0,.08)}
+.sbar svg{width:20px;height:20px;flex:none;color:var(--ink-2)}
+.sbar input{flex:1;min-width:0;border:0;outline:0;font:18px var(--sans);background:transparent;color:var(--ink)}
+.sbar .ai{font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:linear-gradient(90deg,var(--bordeaux),var(--coral));color:#fff;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips button{font:14px var(--sans);border:1px solid rgba(0,0,0,.12);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .2s}
+.chips button:hover{background:#ebebef}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sugg{text-align:center;margin-top:14px;font-size:13px;color:var(--ink-2)}
+.sugg button{font:13px var(--sans);background:none;border:0;color:var(--bordeaux);cursor:pointer;margin:0 4px;padding:2px}
+.meta{max-width:900px;margin:26px auto 12px;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6a2a;background:#fff3c4;border-radius:999px;padding:3px 9px}
+.results{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{background:#fff;border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;animation:pop .35s ease both}
+.res .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none;background:var(--mist)}
+.res .type{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bordeaux)}
+.res h4{font-size:16px;font-weight:600;margin-top:2px}
+.res p{font-size:13px;color:var(--ink-2)}
+.res .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.res .tags span{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--mist)}
+.res mark{background:#ffe3e0;color:inherit;border-radius:3px;padding:0 1px}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:24px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:900px;margin:36px auto 0;text-align:center}
+.kb b{display:block;font-family:var(--serif);font-size:30px;color:var(--bordeaux);line-height:1.1}
+.kb span{font-size:13px;color:var(--ink-2)}
+.reverse{max-width:900px;margin:34px auto 0;border-top:1px solid rgba(0,0,0,.08);padding-top:24px;text-align:center}
+.reverse p{font-size:14px;color:var(--ink-2)}
+.reverse .chips button{cursor:default;opacity:.8}
+.reverse .chips button:hover{background:#fff}
+.soon{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-left:6px}
+.own{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-top:90px}
+.own h3{font-family:var(--serif);font-size:clamp(32px,4vw,46px);line-height:1.08}
+.own .free{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:999px;padding:5px 12px}
+.steps3{list-style:none;margin:24px 0 28px;counter-reset:s}
+.steps3 li{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(0,0,0,.08);font-size:16px}
+.steps3 li::before{content:counter(s);font-family:var(--serif);font-size:24px;line-height:1;color:var(--bordeaux);width:22px;flex:none}
+.steps3 li span{display:block;font-size:14px;color:var(--ink-2)}
+.mock{background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.14);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.mock-top{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--mist)}
+.mock-top i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.mock-top i:nth-child(2){background:#febc2e}
+.mock-top i:nth-child(3){background:#28c840}
+.mock-top span{margin-left:10px;font-size:12px;color:var(--ink-2)}
+.mock-tabs{display:flex;gap:6px;padding:16px 20px 0;flex-wrap:wrap}
+.mock-tabs button{font:13px var(--sans);border:0;background:var(--mist);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer}
+.mock-tabs button.on{background:var(--bordeaux);color:#fff}
+.mock-body{padding:18px 20px 6px}
+.mock-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.mock-head .av{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--coral),var(--bordeaux));flex:none}
+.mock-head h4{font-size:19px;font-weight:600}
+.mock-head p{font-size:13px;color:var(--ink-2)}
+.field{margin-top:12px}
+.field label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.field div{margin-top:5px;background:var(--mist);border-radius:10px;padding:10px 12px;font-size:14px;color:#3a3a3c;outline:none}
+.field div:focus{box-shadow:0 0 0 2px rgba(148,0,64,.3);background:#fff}
+.mock-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;margin-top:12px;border-top:1px solid rgba(0,0,0,.06);font-size:13px}
+.mock-foot .live{color:var(--green);font-weight:600}
+.mock-foot .live::before{content:"● "}
+.toast{margin-top:14px;font-size:14px;color:var(--green);min-height:1.4em}
+
+@media (max-width:980px){.vase,.net,.own{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){.pillars,.how{grid-template-columns:1fr}.middle{margin:64px 0}.results{grid-template-columns:1fr}.kb{grid-template-columns:repeat(2,1fr)}.finder{padding:36px 16px 28px;border-radius:24px}.sbar .ai{display:none}.sbar input{font-size:16px}}
+
+/* ===== 01 Überblick: alles auf einem Bildschirm ===== */
+.s0{padding:0}
+.one{min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:center;padding-top:26px;padding-bottom:22px;max-width:1240px}
+.one-head{text-align:center}
+.one-head h1{font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.01em;margin:8px 0 6px}
+.one-head p{opacity:.85;font-size:clamp(16px,1.6vw,20px)}
+.hub{display:grid;grid-template-columns:1fr minmax(320px,1.35fr) 1fr;gap:20px;align-items:center;margin:14px 0 10px}
+.side-h h2{font-family:var(--serif);font-size:36px;line-height:1}
+.side-h small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.side ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.side li{position:relative}
+.side.right{text-align:right}
+.side.right ul{justify-items:end}
+.plus{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--sans);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 16px 7px 7px;cursor:pointer;transition:background .2s}
+.side.right .plus{flex-direction:row-reverse;padding:7px 7px 7px 16px}
+.plus:hover,.plus[aria-expanded="true"]{background:rgba(255,255,255,.22)}
+.plus i{width:26px;height:26px;border-radius:50%;background:#fff;position:relative;flex:none;transition:transform .3s}
+.plus i::before,.plus i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:var(--bordeaux);border-radius:2px}
+.plus i::after{transform:rotate(90deg)}
+.plus[aria-expanded="true"] i{transform:rotate(45deg)}
+.pop{position:absolute;z-index:5;top:calc(100% + 8px);left:0;width:min(320px,90vw);background:#fff;color:var(--ink);font-size:14px;line-height:1.45;text-align:left;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.28);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .25s}
+.side.right .pop{left:auto;right:0}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.core{position:relative;text-align:center}
+.core svg{width:100%;max-height:58vh}
+.core .pop.mid{left:50%;transform:translate(-50%,-6px)}
+.core .pop.mid.open{transform:translate(-50%,0)}
+.one-foot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn.light{background:#fff;color:var(--bordeaux)}
+.btn.light:hover{background:#ffe3e0}
+.btn.ghostw{color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn.ghostw:hover{background:rgba(255,255,255,.1)}
+.one-foot small{flex-basis:100%;text-align:center;font-size:12px;opacity:.6;margin-top:4px}
+#hubSvg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media (max-width:980px){
+  .hub{grid-template-columns:1fr;gap:28px}
+  .core{order:-1}
+  .side.right{text-align:left}
+  .side.right ul{justify-items:start}
+  .side.right .plus{flex-direction:row;padding:7px 16px 7px 7px}
+  .pop,.side.right .pop,.core .pop.mid{position:static;width:auto;display:none;margin-top:8px;opacity:1;transform:none;pointer-events:auto}
+  .pop.open,.core .pop.mid.open{display:block;transform:none}
+  .one{min-height:auto;padding-top:48px;padding-bottom:48px}
+}
+/* 02 Community auf Rosé */
+.sc.red .finder,.sc.red .mock{color:var(--ink)}
+.sc.red .finder{background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.sc.red .res{background:var(--mist)}
+.sc.red .res .av,.sc.red .res .tags span{background:#fff}
+.sc.red .match li{border-color:rgba(255,255,255,.3)}
+.sc.red .match span,.sc.red .steps3 li span{color:rgba(255,255,255,.85)}
+.sc.red .steps3 li{border-color:rgba(255,255,255,.3)}
+.sc.red .steps3 li::before{color:#ffd1cc}
+.sc.red .net svg .ln{stroke:rgba(255,255,255,.45)}
+.sc.red .net svg .ring{stroke:rgba(255,255,255,.25)}
+.sc.red .net svg .pulse{fill:#fff}
+.sc.red .own .btn.solid{background:#fff;color:var(--bordeaux)}
+.sc.red .mock .btn.solid{background:var(--bordeaux);color:#fff}
+</style>
+</head>
+<body>
+
+<div style="background:#1d1d1f;color:#f5f5f7;font:12px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;padding:7px 12px">Konzeptentwurf · keine offizielle Seite des Meininger Verlags · Inhalte teils Beispieldaten</div>
+<!-- ================= MENÜ ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Meininger goes Digital"><b>Meininger</b><span data-i18n="brand.tag">goes digital</span></a>
+    <nav class="links" aria-label="Hauptmenü">
+      <a href="#suche"><small>01</small><span data-i18n="nav.0">Suche</span></a>
+      <a href="#zusammen"><small>02</small><span data-i18n="nav.1">Überblick</span></a>
+      <a href="#community"><small>03</small><span data-i18n="nav.2">Community</span></a>
+      <a href="#leistungen"><small>04</small><span data-i18n="nav.3">Leistungen</span></a>
+      <a href="#magazine"><small>05</small><span data-i18n="nav.4">Magazine</span></a>
+      <a href="#awards"><small>06</small><span data-i18n="nav.5">Awards</span></a>
+      <a href="#insights"><small>07</small><span data-i18n="nav.6">Insights</span></a>
+      <a href="#unternehmen"><small>08</small><span data-i18n="nav.7">Unternehmen</span></a>
+      <a href="#events"><small>09</small><span data-i18n="nav.8">Events</span></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" id="lang">
+        <button class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Sprache wählen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z"/></svg>
+          <span class="lname" id="langName">Deutsch</span>
+        </button>
+        <div class="lang-menu" role="menu"></div>
+      </div>
+      <a class="shop" href="#leistungen" data-i18n="nav.shop">Shop</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü öffnen"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= 01 SUCHE (weiß) ================= -->
+<section class="sec sf white" id="suche">
+  <div class="wrap">
+    <div class="finder" id="finder">
+      <span class="eyebrow fnum" data-i18n="f.eyebrow">01 · Suche</span>
+      <h3 data-i18n="c.fh">Finden, was zusammengehört.</h3>
+      <p class="lead2" data-i18n="c.fp">Eine Suche für Menschen, Betriebe, Getränke und das Wissen aus Jahrzehnten Fachpresse.</p>
+      <label class="sbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Weingut, Restaurant, Rebsorte, Ort, Thema …" aria-label="Suche" autocomplete="off">
+        <span class="ai">KI-Suche</span>
+      </label>
+      <div class="chips" id="cats" role="group" aria-label="Filter"></div>
+      <div class="sugg"><span data-i18n="c.try">Probieren Sie:</span> <button>Riesling Pfalz</button><button>Weinbar Berlin</button><button>Plansel</button><button>alkoholfrei</button><button>natriumarm</button><button>Weinkarte</button></div>
+      <div class="meta"><span id="count"></span><span class="demo" data-i18n="c.demo">Demo · Beispieldaten</span></div>
+      <div class="results" id="results" aria-live="polite"></div>
+
+      <div class="kb">
+        <div><b>65.000</b><span data-i18n="c.k1">PDF-Dokumente</span></div>
+        <div><b>≈ 1,95 Mio.</b><span data-i18n="c.k2">Seiten Fachwissen</span></div>
+        <div><b>B2B + B2C</b><span data-i18n="c.k3">in einer Datenbank</span></div>
+        <div><b>8</b><span data-i18n="c.k4">Sprachen</span></div>
+      </div>
+
+      <div class="reverse">
+        <p><span data-i18n="c.rev">Rückwärts-Suche – vom Ergebnis zum Erzeuger</span><span class="soon" data-i18n="c.soon">Phase 2</span></p>
+        <div class="chips">
+          <button type="button">MUNDUS VINI Großes Gold</button>
+          <button type="button" data-i18n="c.r2">Wasser nach Mineralprofil</button>
+          <button type="button" data-i18n="c.r3">Messen &amp; Events in meiner Nähe</button>
+          <button type="button" data-i18n="c.r4">Weine zu meiner Speisekarte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 ÜBERBLICK – eine Seite, eine Grafik (rosé) ================= -->
+<section class="sec s0 red" id="zusammen">
+  <div class="wrap one">
+    <div class="one-head">
+      <span class="eyebrow" data-i18n="o.eyebrow">02 · Überblick</span>
+      <h1 data-i18n="o.h1">Was du bei Meininger bekommst.</h1>
+      <p data-i18n="o.sub">Für alle, die trinken. Und für alle, die Getränke machen.</p>
+    </div>
+
+    <div class="hub">
+      <!-- Links: Du -->
+      <div class="side left">
+        <div class="side-h"><h2 data-i18n="o.l">Du</h2><small data-i18n="o.ls">Genießer · Gastronomie · Handel</small></div>
+        <ul>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.l1">Gesundheit &amp; Wissen</span></button>
+            <div class="pop" data-i18n="o.l1p">Fakten zu allem, was du trinkst: Wasser und Mineralien, Zucker in Säften, Alkoholgehalt und Kalorien. Unabhängig recherchiert – damit du bewusst entscheidest.</div></li>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.l2">Geprüfte Qualität</span></button>
+            <div class="pop" data-i18n="o.l2p">Prämierte Weine, Biere und Spirituosen aus den Meininger-Wettbewerben – blind verkostet von Fachjurys.</div></li>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.l3">Einkaufen</span></button>
+            <div class="pop" data-i18n="o.l3p">Magazine, Abos, Bücher, Event-Tickets und ausgewählte Getränke – alles in einem Shop.</div></li>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.l4">Community &amp; Events</span></button>
+            <div class="pop" data-i18n="o.l4p">Messen, Tastings und Austausch online – mit Menschen, die das Gleiche lieben.</div></li>
+        </ul>
+      </div>
+
+      <!-- Mitte: zentrale Grafik -->
+      <div class="core">
+        <svg id="hubSvg" viewBox="0 0 520 400" role="img" aria-label="Kreislauf: Meininger in der Mitte zwischen dir und den Produzenten. Du bekommst Wissen und Empfehlungen, gibst Bewertungen zurück. Produzenten bekommen Feedback und Daten, liefern Produkte und Informationen."></svg>
+        <button class="plus mid" aria-expanded="false"><i></i><span data-i18n="o.c">Ein Portal für alles</span></button>
+        <div class="pop mid" data-i18n="o.cp">Magazine, Awards, Events, Community und Shop – Wasser, Saft, Wein, Bier, Spirituosen und Alkoholfreies an einem Ort.</div>
+      </div>
+
+      <!-- Rechts: Produzenten -->
+      <div class="side right">
+        <div class="side-h"><h2 data-i18n="o.r">Produzenten</h2><small data-i18n="o.rs">Wasser · Saft · Wein · Bier · Spirituosen</small></div>
+        <ul>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.r1">Feedback zu Produkten</span></button>
+            <div class="pop" data-i18n="o.r1p">Bewertungen von Fachjurys in Verkostungen und von der Community – nachvollziehbar, mit Verkostungsnotiz.</div></li>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.r2">Digitale Daten kaufen</span></button>
+            <div class="pop" data-i18n="o.r2p">Markt- und Trenddaten, Preisvergleiche und anonymisierte Rückmeldungen der Community – als Report oder Dashboard.</div></li>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.r3">Sichtbarkeit</span></button>
+            <div class="pop" data-i18n="o.r3p">Eigenes Profil, Präsenz in Magazinen, Suche und Shop – in acht Sprachen.</div></li>
+          <li><button class="plus" aria-expanded="false"><i></i><span data-i18n="o.r4">Auszeichnungen</span></button>
+            <div class="pop" data-i18n="o.r4p">Qualität mit MUNDUS VINI und weiteren Wettbewerben belegen – und mit Medaillen vermarkten.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="one-foot">
+      <a class="btn light" href="#community" data-i18n="o.b1">Community entdecken</a>
+      <a class="btn ghostw" href="#leistungen" data-i18n="o.b2">Für Produzenten</a>
+      <small data-i18n="o.resp">Genuss mit Maß · Alkohol erst ab dem gesetzlichen Mindestalter</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 COMMUNITY (weiß) ================= -->
+<section class="sec sc white" id="community">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">03</div>
+      <div>
+        <span class="eyebrow" data-i18n="c.eyebrow">Community</span>
+        <h2 data-i18n="c.h2">Das Netzwerk für alles,<br>was man gemeinsam trinkt.</h2>
+        <p class="intro" data-i18n="c.intro">Genießer treffen Produzenten. Gastronomen finden Weingüter. Wasser, Saft, Wein, Bier und Spirituosen – alle an einem Ort. Ein soziales Netzwerk für das Universum Meininger.</p>
+      </div>
+    </div>
+
+    <!-- Netzwerk-Grafik -->
+    <div class="net reveal">
+      <svg id="netSvg" viewBox="0 0 480 440" role="img" aria-label="Netzwerk: Meininger in der Mitte, verbunden mit Genießern, Gastronomen, Weingütern, Brauereien, Brennereien, Wasser und alkoholfreien Getränken, Handel und Sommeliers"></svg>
+      <ul class="match">
+        <li><b data-i18n="c.m1">Genießer finden Produzenten.</b><span data-i18n="c.m1p">Folgen, bewerten, direkt beim Erzeuger entdecken.</span></li>
+        <li><b data-i18n="c.m2">Gastronomen finden Weingüter.</b><span data-i18n="c.m2p">Neue Weine für die Karte – mit einem Klick zum Kontakt.</span></li>
+        <li><b data-i18n="c.m3">Produzenten finden Gäste und Händler.</b><span data-i18n="c.m3p">Vom Weingut bis zur Quelle: sichtbar für die ganze Branche.</span></li>
+      </ul>
+    </div>
+
+
+    <!-- Eigener Bereich -->
+    <div class="own reveal">
+      <div>
+        <span class="eyebrow" data-i18n="c.oe">Für Betriebe</span>
+        <h3 data-i18n="c.oh">Ihr eigener Bereich.<br>Selbst gepflegt.</h3>
+        <span class="free" data-i18n="c.free">Kostenlos</span>
+        <ol class="steps3">
+          <li><div data-i18n="c.s1">Registrieren<span>Weingut, Restaurant, Brauerei, Brennerei, Quelle oder Händler.</span></div></li>
+          <li><div data-i18n="c.s2">Profil gestalten<span>Texte, Bilder, Produkte, Öffnungszeiten – jederzeit selbst anpassen.</span></div></li>
+          <li><div data-i18n="c.s3">Gefunden werden<span>Von Genießern, Gastronomen und Händlern in acht Sprachen.</span></div></li>
+        </ol>
+        <a class="btn solid" href="page02.html" data-i18n="c.reg">Kostenlos registrieren</a>
+      </div>
+
+      <div class="mock" aria-label="Vorschau des Profil-Editors">
+        <div class="mock-top"><i></i><i></i><i></i><span>meininger.digital / mein-bereich</span></div>
+        <div class="mock-tabs" id="mockTabs"></div>
+        <div class="mock-body">
+          <div class="mock-head"><div class="av" id="mAv">P</div><div><h4 id="mName">Quinta da Plansel</h4><p id="mPlace">Weingut · Montemor-o-Novo, Alentejo · Portugal</p></div></div>
+          <div id="mFields"></div>
+        </div>
+        <div class="mock-foot"><span class="live" data-i18n="c.live">Profil sichtbar</span><button class="btn solid" style="font-size:14px;padding:8px 16px" id="mSave" type="button" data-i18n="c.save">Änderungen speichern</button></div>
+      </div>
+    </div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+
+    <a class="more" href="page02.html" data-i18n="c.more">Mehr zur Community</a>
+  </div>
+</section>
+
+<!-- ================= 03 LEISTUNGEN ================= -->
+<section class="sec s3 red" id="leistungen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">04</div>
+      <div>
+        <span class="eyebrow" data-i18n="s3.eyebrow">Leistungen auf einen Blick</span>
+        <h2 data-i18n="s3.h2">So machen Sie Geschäfte<br>mit Meininger.</h2>
+        <p class="intro" data-i18n="s3.intro">Alles, was Meininger anbietet – übersichtlich an einem Ort und komplett online im Shop bestellbar.</p>
+      </div>
+    </div>
+
+    <div class="tiles reveal">
+      <a class="tile hot" href="page03.html">
+        <span class="badge" data-i18n="s3.new">Neu · Abo</span>
+        <div class="ico">✉</div>
+        <h3 data-i18n="s3.t1">B2B-News – wöchentlicher Newsletter</h3>
+        <p data-i18n="s3.t1p">Jede Woche die wichtigsten Meldungen der Wein- und Getränkebranche. Kostenpflichtiges Abo.</p>
+        <span class="order" data-i18n="s3.sub">Jetzt abonnieren</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">📖</div>
+        <h3 data-i18n="s3.t2">Magazin-Abos</h3>
+        <p data-i18n="s3.t2p">Alle Fachmagazine – digital, gedruckt oder beides.</p>
+        <span class="order" data-i18n="s3.order">Im Shop bestellen</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">🏅</div>
+        <h3 data-i18n="s3.t3">Wettbewerbe &amp; Verkostungen</h3>
+        <p data-i18n="s3.t3p">Weine einreichen bei MUNDUS VINI, Best of Riesling, Rotwein-, Sekt- und Rosé-Preis.</p>
+        <span class="order" data-i18n="s3.enter">Online anmelden</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">🎟</div>
+        <h3 data-i18n="s3.t4">Event-Tickets</h3>
+        <p data-i18n="s3.t4p">Messen, Kongresse und Awards – Tickets direkt online.</p>
+        <span class="order" data-i18n="s3.order">Im Shop bestellen</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">📣</div>
+        <h3 data-i18n="s3.t5">Werbung &amp; Mediadaten</h3>
+        <p data-i18n="s3.t5p">Anzeigen, Advertorials und Newsletter-Platzierungen selbst buchen.</p>
+        <span class="order" data-i18n="s3.book">Online buchen</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">🍷</div>
+        <h3 data-i18n="s3.t6">Datenbank prämierter Weine</h3>
+        <p data-i18n="s3.t6p">Prämierte Weine und Spirituosen recherchieren und vergleichen.</p>
+        <span class="order" data-i18n="s3.access">Zugang bestellen</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">💼</div>
+        <h3 data-i18n="s3.t7">Stellenmarkt</h3>
+        <p data-i18n="s3.t7p">Fachkräfte für Weinbau, Handel und Gastronomie finden.</p>
+        <span class="order" data-i18n="s3.ad">Anzeige schalten</span>
+      </a>
+      <a class="tile" href="page03.html">
+        <div class="ico">📚</div>
+        <h3 data-i18n="s3.t8">Bücher &amp; Sonderhefte</h3>
+        <p data-i18n="s3.t8p">Finest 100, Weinreisen, Champagne Magazin und mehr.</p>
+        <span class="order" data-i18n="s3.order">Im Shop bestellen</span>
+      </a>
+      <a class="tile" href="https://meininger.vercel.app" target="_blank" rel="noopener">
+        <span class="badge" data-i18n="s3.asia">Asien</span>
+        <div class="ico">🌏</div>
+        <h3 data-i18n="s3.t9">Wine Bridge Asien</h3>
+        <p data-i18n="s3.t9p">Deutsche Weine vor asiatischen Importeuren präsentieren.</p>
+        <span class="order" data-i18n="s3.more9">Mehr erfahren</span>
+      </a>
+    </div>
+
+    <div class="shopbar reveal">
+      <p><span data-i18n="s3.bar1">Ein Shop für alles.</span><b data-i18n="s3.bar2">Abos, Tickets, Teilnahmen und Werbung – mit einem Konto bestellen.</b></p>
+      <a class="btn solid" href="page03.html" data-i18n="s3.barbtn">Zum Shop</a>
+    </div>
+
+    <a class="more" href="page03.html" data-i18n="s3.more">Alle Leistungen im Detail</a>
+  </div>
+</section>
+
+<!-- ================= 04 MAGAZINE (weiß) ================= -->
+<section class="sec sm white" id="magazine">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">05</div>
+      <div>
+        <span class="eyebrow" data-i18n="m.eyebrow">Magazine · Online · Newsletter</span>
+        <h2 data-i18n="m.h2">Alle Magazine.<br>Gedruckt, online, im Postfach.</h2>
+        <p class="intro" data-i18n="m.intro">Die Fachmagazine von Meininger sind das Fundament. Jedes Heft gibt es weiter gedruckt – und zusätzlich als Online-Magazin und als Newsletter.</p>
+      </div>
+    </div>
+
+    <p class="sub-h reveal" data-i18n="m.print">Printmagazine</p>
+    <div class="shelf reveal">
+      <div class="cover" style="--c1:#940040;--c2:#5c0028"><small data-i18n="m.a1">Weinbau &amp; Winzer</small><h3>Der Deutsche Weinbau</h3><p data-i18n="m.p1">Anbau, Kellertechnik, Pflanzenschutz, Betriebswirtschaft.</p></div>
+      <div class="cover" style="--c1:#1d1d1f;--c2:#3a3a3c"><small data-i18n="m.a2">Handel &amp; Erzeuger</small><h3>Weinwirtschaft</h3><p data-i18n="m.p2">News, WeinHandel, WeinErzeuger, WeinTest.</p></div>
+      <div class="cover" style="--c1:#156539;--c2:#0b3d22"><small data-i18n="m.a3">Getränkebranche</small><h3>Getränke Zeitung</h3><p data-i18n="m.p3">Handel, Gastronomie, Bier, Wein, Spirituosen, AfG.</p></div>
+      <div class="cover" style="--c1:#6e0030;--c2:#2a0614"><small data-i18n="m.a4">Sommeliers &amp; Gastro</small><h3>Meiningers Sommelier</h3><p data-i18n="m.p4">Gastro, Proben, Winzerhandwerk, Perlage.</p></div>
+      <div class="cover" style="--c1:#EE5646;--c2:#b8322a"><small data-i18n="m.a5">Weingenießer</small><h3>Meiningers Weinwelt</h3><p data-i18n="m.p5">Wein, Dine, Travel, Weinguide.</p></div>
+      <div class="cover" style="--c1:#2b2b6e;--c2:#141433"><small data-i18n="m.a6">Gastronomie &amp; Bar</small><h3>fizzz</h3><p data-i18n="m.p6">Trends, Management, Locations, People.</p></div>
+      <div class="cover" style="--c1:#0f4c5c;--c2:#072a33"><small data-i18n="m.a7">Barkultur</small><h3>Mixology</h3><p data-i18n="m.p7">Magazin und Podcast für die Barszene.</p></div>
+      <div class="cover" style="--c1:#8a6a2a;--c2:#4a3712"><small data-i18n="m.a8">International · English</small><h3>Meininger's International</h3><p data-i18n="m.p8">Für den internationalen Weinhandel.</p></div>
+    </div>
+    <div class="specials reveal">
+      <span data-i18n="m.sp">Sonderpublikationen:</span><span>Brannt</span><span>Champagne Magazin</span><span>Families of Wine</span><span>Meininger's Finest 100 – das Buch</span><span>World of Sparkling</span><span>Meiningers Weinreisen</span><span>Pfälzer Restaurantführer</span>
+    </div>
+
+    <div class="duo reveal">
+      <div class="panel">
+        <h3 data-i18n="m.on">Online-Magazine</h3>
+        <p data-i18n="m.onp">Jedes Heft bekommt sein digitales Zuhause im Portal – täglich aktuell statt nur zum Erscheinungstermin.</p>
+        <ul class="rows">
+          <li><b data-i18n="m.o1">Tägliche News</b><span data-i18n="m.o1s">je Magazin und Thema</span></li>
+          <li><b data-i18n="m.o2">E-Paper</b><span data-i18n="m.o2s">alle Ausgaben, durchsuchbar</span></li>
+          <li><b data-i18n="m.o3">Meininger App</b><span data-i18n="m.o3s">Smartphone &amp; Browser</span></li>
+          <li><b data-i18n="m.o4">Video &amp; Podcast</b><span data-i18n="m.o4s">z. B. Mixology Podcast, Weinwelt-Videos</span></li>
+          <li><b data-i18n="m.o5">Archiv</b><span data-i18n="m.o5s">Fachwissen aus Jahrzehnten</span></li>
+        </ul>
+      </div>
+      <div class="panel nl">
+        <h3 data-i18n="m.nl">Newsletter</h3>
+        <p data-i18n="m.nlp">Für jedes Magazin ein eigener Newsletter – kostenlos. Dazu das neue Premium-Abo für die Branche.</p>
+        <ul class="rows">
+          <li><b>B2B-News Premium</b><span data-i18n="m.n1">wöchentlich · kostenpflichtig</span></li>
+          <li><b>Weinwirtschaft</b><span data-i18n="m.n2">Handel &amp; Erzeuger</span></li>
+          <li><b>Getränke Zeitung</b><span data-i18n="m.n3">Getränkebranche</span></li>
+          <li><b>Meiningers Sommelier</b><span data-i18n="m.n4">Gastro &amp; Sommeliers</span></li>
+          <li><b>Meiningers Weinwelt</b><span data-i18n="m.n5">Genießer</span></li>
+        </ul>
+        <a class="btn solid" href="page04.html" data-i18n="m.nlbtn">Newsletter wählen</a>
+      </div>
+    </div>
+
+    <a class="more" href="page04.html" data-i18n="m.more">Alle Magazine im Detail</a>
+  </div>
+</section>
+
+<!-- ================= 05 AWARDS (rot) ================= -->
+<section class="sec sa red" id="awards">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">06</div>
+      <div>
+        <span class="eyebrow" data-i18n="a.eyebrow">Plattform Awards</span>
+        <h2 data-i18n="a.h2">Ausgezeichnet.<br>Jetzt auch digital.</h2>
+        <p class="intro" data-i18n="a.intro">Mit seinen Verkostungen bewertet Meininger Weine und Spirituosen aus aller Welt. Die neue Awards-Plattform bündelt alles: Anmeldung, Ergebnisse, Medaillen und Vermarktung.</p>
+      </div>
+    </div>
+
+    <div class="mv reveal">
+      <div>
+        <span class="eyebrow" data-i18n="a.flag">Das Flaggschiff</span>
+        <h3>MUNDUS VINI</h3>
+        <p data-i18n="a.mvp">Der internationale Weinwettbewerb von Meininger. Eine Fachjury verkostet blind, die prämierten Weine erhalten Medaillen und erscheinen in der Datenbank prämierter Weine.</p>
+        <div class="now">
+          <b data-i18n="a.now">Jetzt anmelden · Spring Tasting 2027</b>
+          <span data-i18n="a.l1">Verkostung</span><span>23.–26.02.2027</span>
+          <span data-i18n="a.l2">Anmeldeschluss</span><span>10.02.2027</span>
+          <span data-i18n="a.l3">Teilnahme</span><span data-i18n="a.l3v">185 € zzgl. MwSt.</span>
+        </div>
+      </div>
+      <svg class="medal" viewBox="0 0 300 300" role="img" aria-label="Medaille">
+        <defs><radialGradient id="gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#d9b25a"/><stop offset="1" stop-color="#7a5a1c"/></radialGradient></defs>
+        <path d="M110 10h30l20 90h-30zM190 10h-30l-20 90h30z" fill="#1d1d1f"/>
+        <circle cx="150" cy="180" r="100" fill="url(#gold)"/>
+        <circle cx="150" cy="180" r="84" fill="none" stroke="#7a5a1c" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 5"/>
+        <text x="150" y="168" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="24" font-weight="700" fill="#4a3712">MUNDUS</text>
+        <text x="150" y="198" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="24" font-weight="700" fill="#4a3712">VINI</text>
+        <text x="150" y="226" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" letter-spacing="3" fill="#4a3712">GOLD</text>
+      </svg>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step"><i>1</i><h4 data-i18n="a.s1">Online einreichen</h4><p data-i18n="a.s1p">Weine anmelden, bezahlen und Proben-Versand planen – alles im Portal.</p></div>
+      <div class="step"><i>2</i><h4 data-i18n="a.s2">Blind verkostet</h4><p data-i18n="a.s2p">Internationale Fachjurys bewerten nach festen Kriterien.</p></div>
+      <div class="step"><i>3</i><h4 data-i18n="a.s3">Ergebnis online</h4><p data-i18n="a.s3p">Bewertung, Verkostungsnotiz und Medaille in der Datenbank.</p></div>
+      <div class="step"><i>4</i><h4 data-i18n="a.s4">Vermarkten</h4><p data-i18n="a.s4p">Medaillen-Aufkleber, digitales Siegel für Shop und Social Media.</p></div>
+    </div>
+
+    <p class="sub-h reveal" data-i18n="a.more1">Weitere Wettbewerbe</p>
+    <div class="awards reveal">
+      <span>Best of Riesling</span><span>International Spirits Award</span><span>Finest Beer Selection</span><span>Made in GSA Competition</span><span>Meiningers Deutscher Pinot-Preis</span><span>Meiningers Deutscher Sektpreis</span><span>Meiningers Internationaler Rosé Preis</span><span>Meiningers Rotweinpreis</span>
+    </div>
+
+    <a class="more" href="page05.html" data-i18n="a.more">Zur Awards-Plattform</a>
+  </div>
+</section>
+
+<!-- ================= 06 INSIGHTS – Service / Consulting (weiß) ================= -->
+<section class="sec si white" id="insights">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">07</div>
+      <div>
+        <span class="eyebrow" data-i18n="i.eyebrow">Service &amp; Consulting</span>
+        <h2 data-i18n="i.h2">Meininger Insights.<br>Fachwissen als Service.</h2>
+        <p class="intro" data-i18n="i.intro">Kaum jemand kennt die Weinwelt so genau – im B2B und im B2C, weltweit. Dieses Wissen stellt Meininger jetzt Weingütern, Produzenten und der Gastronomie direkt zur Verfügung.</p>
+      </div>
+    </div>
+
+    <div class="svc reveal">
+      <div>
+        <div class="ico">◎</div>
+        <h3 data-i18n="i.s1">Produkt-Analyse</h3>
+        <p data-i18n="i.s1p">Weine und Produkte individuell weiter analysieren – mit dem Know-how aus den Meininger-Verkostungen.</p>
+        <ul><li data-i18n="i.s1a">Sensorik und Qualitätsprofil</li><li data-i18n="i.s1b">Marktposition und Preis</li><li data-i18n="i.s1c">Chancen in neuen Märkten</li></ul>
+      </div>
+      <div>
+        <div class="ico">⇄</div>
+        <h3 data-i18n="i.s2">Digital-Outsourcing</h3>
+        <p data-i18n="i.s2p">Digitale Dienste an Meininger auslagern – und eigene Kosten senken.</p>
+        <ul><li data-i18n="i.s2a">Texte, Übersetzungen, Produktprofile</li><li data-i18n="i.s2b">Social Media und Newsletter</li><li data-i18n="i.s2c">Shop- und Plattform-Pflege</li></ul>
+      </div>
+      <div>
+        <div class="ico">✎</div>
+        <h3 data-i18n="i.s3">Sonderdrucke &amp; Berichte</h3>
+        <p data-i18n="i.s3p">Berichte über Events aus der Gastronomie und von Spirituosen-Produzenten – gedruckt und digital.</p>
+        <ul><li data-i18n="i.s3a">Event-Reportagen</li><li data-i18n="i.s3b">Sonderhefte für Marken</li><li data-i18n="i.s3c">Firmen- und Produktporträts</li></ul>
+      </div>
+      <div>
+        <div class="ico">✦</div>
+        <h3 data-i18n="i.s4">Innovationen bewerten</h3>
+        <p data-i18n="i.s4p">Neue Produkte und Innovationen analysieren, bewerten und am Markt bekannt machen.</p>
+        <ul><li data-i18n="i.s4a">Produkt-Check vor dem Launch</li><li data-i18n="i.s4b">Fachurteil der Redaktion</li><li data-i18n="i.s4c">Vermarktung über alle Meininger-Kanäle</li></ul>
+      </div>
+    </div>
+
+    <div class="flow3 reveal"><span data-i18n="i.f1">Analysieren</span><em>→</em><span data-i18n="i.f2">Bewerten</span><em>→</em><span data-i18n="i.f3">Vermarkten</span></div>
+    <div class="save reveal"><b data-i18n="i.save1">Weniger eigene Kosten.</b><span data-i18n="i.save2">Mehr Reichweite – mit einem Partner, der die Branche kennt.</span></div>
+
+    <a class="more" href="page06.html" data-i18n="i.more">Mehr zu Meininger Insights</a>
+  </div>
+</section>
+
+<!-- ================= 07 UNTERNEHMEN (rot) ================= -->
+<section class="sec su red" id="unternehmen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">08</div>
+      <div>
+        <span class="eyebrow" data-i18n="u.eyebrow">Unternehmen &amp; Familie</span>
+        <h2 data-i18n="u.h2">Eine Familie.<br>Drei Kapitel.</h2>
+        <p class="intro" data-i18n="u.intro">Meininger hat sich immer wieder neu erfunden: vom Verlag zur Instanz, die Weine bewertet – und jetzt zur Community für alles rund um den Wein.</p>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="era"><div class="dot">I</div><small data-i18n="u.e1s">Gestern</small><h3 data-i18n="u.e1">Der Verlag</h3><p data-i18n="u.e1p">Fachmagazine für Weinbau, Weinhandel und Getränkebranche – Wissen auf Papier.</p></div>
+      <div class="era"><div class="dot">II</div><small data-i18n="u.e2s">Heute</small><h3 data-i18n="u.e2">Die Ratingagentur</h3><p data-i18n="u.e2p">Mit MUNDUS VINI und weiteren Wettbewerben wird Meininger zur Instanz, die Qualität bewertet.</p></div>
+      <div class="era"><div class="dot">III</div><small data-i18n="u.e3s">Morgen</small><h3 data-i18n="u.e3">Die Community</h3><p data-i18n="u.e3p">Ein digitales Portal, das Genießer und Branche weltweit verbindet.</p></div>
+    </div>
+
+    <div class="family reveal">
+      <h3 data-i18n="u.fh">Ein Familienunternehmen – mit Blick auf die ganze Welt.</h3>
+      <div>
+        <p data-i18n="u.f1">Gegründet <span class="todo">[Jahr]</span> in <span class="todo">[Ort]</span>, heute in <span class="todo">[x.]</span> Generation von der Familie Meininger geführt.</p>
+        <p data-i18n="u.f2"><span class="todo">[Familiengeschichte: Gründer, wichtige Stationen, heutige Geschäftsführung – Angaben folgen]</span></p>
+        <p data-i18n="u.f3">Was bleibt: Unabhängigkeit, Fachwissen und die Nähe zu den Menschen, die Wein machen.</p>
+      </div>
+    </div>
+
+    <a class="more" href="page07.html" data-i18n="u.more">Unsere Geschichte</a>
+  </div>
+</section>
+
+<section class="sec s4 white" id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">09</div>
+      <div>
+        <span class="eyebrow" data-i18n="s4.eyebrow">Events &amp; Messen</span>
+        <h2 data-i18n="s4.h2">Live erleben.<br>Digital verbunden.</h2>
+        <p class="intro" data-i18n="s4.intro">Die Events von Meininger bringen die Branche zusammen. Digital werden sie größer: Tickets online, Inhalte im Stream, Kontakte das ganze Jahr.</p>
+      </div>
+    </div>
+
+    <div class="events reveal">
+      <div class="ev"><small data-i18n="s4.k1">Messe</small><h3>Meininger's Finest 100</h3><p data-i18n="s4.e1">Die besten Weine, persönlich verkostet.</p></div>
+      <div class="ev"><small data-i18n="s4.k2">Kongress</small><h3>Sommelier Summit</h3><p data-i18n="s4.e2">Treffpunkt der Sommelier-Szene.</p></div>
+      <div class="ev"><small data-i18n="s4.k1">Messe</small><h3>ProWein</h3><p data-i18n="s4.e3">News und Programm zur Leitmesse.</p></div>
+      <div class="ev"><small data-i18n="s4.k1">Messe</small><h3>100% Champagne</h3><p data-i18n="s4.e4">Alles rund um Champagner.</p></div>
+      <div class="ev"><small data-i18n="s4.k1">Messe</small><h3>Finest Spirits Festival</h3><p data-i18n="s4.e5">Die Welt der Spirituosen.</p></div>
+      <div class="ev"><small data-i18n="s4.k3">Award</small><h3>The fizzz Awards</h3><p data-i18n="s4.e6">Auszeichnung für die Gastro-Szene.</p></div>
+      <div class="ev"><small data-i18n="s4.k3">Award</small><h3>Meininger Award</h3><p data-i18n="s4.e7">Persönlichkeiten der Weinwelt.</p></div>
+      <div class="ev"><small data-i18n="s4.k2">Kongress</small><h3>GET ON</h3><p data-i18n="s4.e8">Der Getränkekongress.</p></div>
+    </div>
+
+    <div class="hybrid reveal">
+      <div><h4 data-i18n="s4.h1">Tickets online</h4><p data-i18n="s4.h1p">Buchen, bezahlen, einchecken – alles im Portal.</p></div>
+      <div><h4 data-i18n="s4.h2b">Live-Stream &amp; Replay</h4><p data-i18n="s4.h2p">Vorträge und Verleihungen auch für alle, die nicht vor Ort sind.</p></div>
+      <div><h4 data-i18n="s4.h3">Networking das ganze Jahr</h4><p data-i18n="s4.h3p">Aussteller, Besucher und Community bleiben auch nach dem Event in Kontakt.</p></div>
+    </div>
+
+    <a class="more" href="page08.html" data-i18n="s4.more">Alle Events &amp; Messen</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Meininger</b> goes digital · <span data-i18n="foot.draft">Konzeptentwurf V1 · Dezember 2026</span></div>
+    <div data-i18n="foot.note">Entwurf – keine offizielle Seite des Meininger Verlags</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Sprachen (Deutsch = Standard, Übersetzungen folgen) ---------- */
+const LANGS=[["de","Deutsch"],["en","English"],["fr","Français"],["it","Italiano"],["es","Español"],["pt","Português"],["zh","中文"],["ja","日本語"]];
+const I18N={de:{}}; /* weitere Sprachen werden am Ende ergänzt */
+const base={};
+document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!(k in base))base[k]=el.innerHTML});
+const lang=document.getElementById("lang"),menu=lang.querySelector(".lang-menu"),btn=lang.querySelector(".lang-btn");
+function setLang(code){
+  const d=I18N[code]||{};
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;el.innerHTML=d[k]||base[k]});
+  document.documentElement.lang=code;
+  document.getElementById("langName").textContent=LANGS.find(l=>l[0]===code)[1];
+  menu.querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",b.dataset.code===code));
+  try{localStorage.setItem("mgd-lang",code)}catch(e){}
+}
+LANGS.forEach(([c,n])=>{const b=document.createElement("button");b.dataset.code=c;b.setAttribute("role","menuitemradio");b.innerHTML=n+(c!=="de"&&!I18N[c]?' <em>folgt</em>':"");b.onclick=()=>{setLang(c);lang.classList.remove("open");btn.setAttribute("aria-expanded","false")};menu.appendChild(b)});
+btn.onclick=e=>{e.stopPropagation();const o=lang.classList.toggle("open");btn.setAttribute("aria-expanded",o)};
+document.addEventListener("click",()=>{lang.classList.remove("open");btn.setAttribute("aria-expanded","false")});
+let saved="de";try{saved=localStorage.getItem("mgd-lang")||"de"}catch(e){}
+setLang(LANGS.some(l=>l[0]===saved)?saved:"de");
+
+/* ---------- Mobiles Menü ---------- */
+const nav=document.getElementById("nav");
+document.getElementById("burger").onclick=()=>nav.classList.toggle("open");
+nav.querySelectorAll(".links a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+
+/* ---------- Einblenden beim Scrollen ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ---------- 01 Überblick: zentrale Grafik ---------- */
+(function(){
+  const svg=document.getElementById("hubSvg");if(!svg)return;
+  const NS="http://www.w3.org/2000/svg",cx=260,cy=190;
+  const mk=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const defs=mk("defs",{});
+  const m=mk("marker",{id:"ah",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);
+  mk("path",{d:"M0 0 L10 5 L0 10 z",fill:"#fff",class:"h-arw"},m);
+  // Flüsse: [x1,y1,x2,y2,Text]
+  const flows=[[132,150,6,150,"Wissen & Empfehlungen"],[6,230,132,230,"Bewertungen & Wünsche"],[388,150,514,150,"Feedback & Daten"],[514,230,388,230,"Produkte & Infos"]];
+  flows.forEach(([x1,y1,x2,y2,t],i)=>{
+    mk("line",{x1,y1,x2,y2,stroke:"rgba(255,255,255,.55)","stroke-width":1.6,"stroke-dasharray":"4 5","marker-end":"url(#ah)",class:"h-flow"});
+    const tx=mk("text",{x:(x1+x2)/2,y:y1-10,fill:"#fff","font-size":"11.5","text-anchor":"middle",opacity:.85,class:"h-ftx"});tx.textContent=t;
+    if(!still){const d=mk("circle",{r:3.5,fill:"#ffd1cc",class:"h-dot"});mk("animateMotion",{dur:"2.4s",begin:"-"+(i*.5)+"s",repeatCount:"indefinite",path:`M${x1} ${y1} L${x2} ${y2}`},d);}
+  });
+  // Umlaufbahn mit Getränken
+  mk("circle",{cx,cy,r:122,fill:"none",stroke:"rgba(255,255,255,.3)","stroke-dasharray":"2 6",class:"h-orb"});
+  const icons=[
+    ["Wasser","M0 -10 C6 -3 8 1 8 4 A8 8 0 0 1 -8 4 C-8 1 -6 -3 0 -10Z"],
+    ["Saft","M-6 -4 L6 -4 L5 9 L-5 9Z M2 -4 L5 -11"],
+    ["Wein","M-6 -10 L6 -10 C6 -2 3 1 0 1 C-3 1 -6 -2 -6 -10Z M0 1 L0 9 M-5 9 L5 9"],
+    ["Bier","M-7 -7 L4 -7 L4 9 L-7 9Z M4 -3 L8 -3 L8 5 L4 5"],
+    ["Spirituosen","M-7 -6 L7 -6 L6 8 L-6 8Z M-6 2 L6 2"],
+    ["Alkoholfrei","M-2 -11 L2 -11 L2 -6 C5 -4 5 -2 5 0 L5 9 L-5 9 L-5 0 C-5 -2 -5 -4 -2 -6Z"]
+  ];
+  const orbit=mk("g",{});
+  if(!still)mk("animateTransform",{attributeName:"transform",type:"rotate",from:`0 ${cx} ${cy}`,to:`360 ${cx} ${cy}`,dur:"60s",repeatCount:"indefinite"},orbit);
+  icons.forEach(([name,d],i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/icons.length,x=cx+122*Math.cos(a),y=cy+122*Math.sin(a);
+    const g=mk("g",{transform:`translate(${x} ${y})`},orbit);
+    const inner=mk("g",{},g);
+    if(!still)mk("animateTransform",{attributeName:"transform",type:"rotate",from:"0",to:"-360",dur:"60s",repeatCount:"indefinite"},inner);
+    mk("title",{},inner).textContent=name;
+    mk("circle",{r:22,fill:"#fff",class:"h-ico"},inner);
+    mk("path",{d,fill:"none",stroke:"#940040","stroke-width":1.8,"stroke-linejoin":"round","stroke-linecap":"round"},inner);
+  });
+  // Mitte
+  mk("circle",{cx,cy,r:84,fill:"rgba(255,255,255,.12)",class:"h-halo"});
+  mk("circle",{cx,cy,r:70,fill:"#fff",class:"h-disc"});
+  const t1=mk("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":"22","font-weight":"700",fill:"#940040",class:"h-t1"});t1.textContent="Meininger";t1.style.fontFamily="'Playfair Display',Georgia,serif";
+  const t2=mk("text",{x:cx,y:cy+22,"text-anchor":"middle","font-size":"9.5","font-weight":"600","letter-spacing":"1.5",fill:"#EE5646",class:"h-t2"});t2.textContent="GOES DIGITAL";
+})();
+
+/* ---------- 01 Überblick: Punkte aufklappen ---------- */
+(function(){
+  const btns=[...document.querySelectorAll("#zusammen .plus")];
+  const close=()=>btns.forEach(b=>{b.setAttribute("aria-expanded","false");b.nextElementSibling&&b.nextElementSibling.classList.remove("open")});
+  btns.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const open=b.getAttribute("aria-expanded")==="true";close();if(!open){b.setAttribute("aria-expanded","true");b.nextElementSibling.classList.add("open")}}));
+  document.addEventListener("click",e=>{if(!e.target.closest("#zusammen .pop"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
+
+/* ---------- 02 Community: Netzwerk-Grafik ---------- */
+(function(){
+  const NS="http://www.w3.org/2000/svg",svg=document.getElementById("netSvg");if(!svg)return;
+  const mk=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const cx=240,cy=220,r=165;
+  const nodes=["Genießer","Gastronomen","Weingüter","Brauereien","Brennereien","Wasser & AfG","Handel","Sommeliers"];
+  mk("circle",{cx,cy,r,class:"ring"});mk("circle",{cx,cy,r:100,class:"ring"});
+  const pos=nodes.map((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/nodes.length;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+  pos.forEach((p,i)=>{mk("line",{x1:p[0],y1:p[1],x2:cx,y2:cy,class:"ln"});const q=pos[(i+3)%pos.length];mk("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],class:"ln",opacity:.5})});
+  // Impulse, die zwischen Menschen und Meininger wandern
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    pos.forEach((p,i)=>{const c=mk("circle",{r:3.5,class:"pulse"});const m=mk("animateMotion",{dur:(2.6+i*.3)+"s",repeatCount:"indefinite",path:`M${p[0]} ${p[1]} L${cx} ${cy}`,begin:"-"+(i*.4)+"s"},c);});
+  }
+  pos.forEach((p,i)=>{const g=mk("g",{class:"node"});mk("circle",{cx:p[0],cy:p[1],r:30,class:"nd"},g);
+    const words=nodes[i].split(" ");const t=mk("text",{x:p[0],y:p[1]+(words.length>1?-2:4)},g);
+    if(words.length>1){t.textContent=words[0]+" "+words[1];mk("tspan",{x:p[0],dy:15},t).textContent=words.slice(2).join(" ");}else t.textContent=nodes[i];
+    if(nodes[i]==="Wasser & AfG"){t.textContent="Wasser";mk("tspan",{x:p[0],dy:15},t).textContent="& AfG";}
+    t.setAttribute("font-size","11.5");});
+  mk("circle",{cx,cy,r:50,fill:"#940040"});
+  const tc=mk("text",{x:cx,y:cy+7,fill:"#fff","font-size":"19","font-weight":"700","font-family":"Playfair Display,Georgia,serif"});tc.textContent="Meininger";tc.style.fill="#fff";
+})();
+
+/* ---------- 02 Community: Suche (Demo-Daten) ---------- */
+(function(){
+  const DATA=[
+    {t:"Weingut",i:"🍇",n:"Quinta da Plansel",p:"Montemor-o-Novo, Alentejo · Portugal",g:["Alentejo","Portugal","Weingut","Profil"]},
+    {t:"Weingut",i:"🍇",n:"Weingut Sonnenhang",p:"Pfalz · Deutschland",g:["Riesling","Pinot Noir","Pfalz"],x:1},
+    {t:"Weingut",i:"🍇",n:"Domaine du Ruisseau",p:"Bordeaux · Frankreich",g:["Merlot","Cabernet Sauvignon"],x:1},
+    {t:"Weingut",i:"🍇",n:"Weingut Steillage",p:"Mosel · Deutschland",g:["Riesling","Steillage","alkoholfrei"],x:1},
+    {t:"Gastronomie",i:"🍽",n:"Restaurant Rebstock",p:"Neustadt an der Weinstraße",g:["Weinkarte","Pfalz","regional"],x:1},
+    {t:"Gastronomie",i:"🍷",n:"Weinbar Korken",p:"Berlin",g:["Weinbar","Naturwein","Weinkarte"],x:1},
+    {t:"Gastronomie",i:"🍝",n:"Trattoria Vigna",p:"München",g:["Italienisch","Weinkarte"],x:1},
+    {t:"Brauerei",i:"🍺",n:"Brauerei Talblick",p:"Franken · Deutschland",g:["Kellerbier","alkoholfrei"],x:1},
+    {t:"Brennerei",i:"🥃",n:"Brennerei Obstgarten",p:"Schwarzwald · Deutschland",g:["Obstbrand","Gin"],x:1},
+    {t:"Wasser & AfG",i:"💧",n:"Quelle Bergfrisch",p:"Allgäu · Deutschland",g:["Mineralwasser","natriumarm"],x:1},
+    {t:"Wasser & AfG",i:"🍎",n:"Kelterei Streuobst",p:"Bodensee · Deutschland",g:["Apfelschorle","alkoholfrei","Secco"],x:1},
+    {t:"Wissen",i:"📄",n:"Pflanzenschutz in Steillagen",p:"Der Deutsche Weinbau · Fachartikel",g:["Riesling","Mosel","Weinbau"],x:1},
+    {t:"Wissen",i:"📄",n:"Der Markt für alkoholfreien Wein",p:"Weinwirtschaft · Fachartikel",g:["alkoholfrei","Handel"],x:1},
+    {t:"Wissen",i:"📄",n:"Weinkarte richtig kalkulieren",p:"Meiningers Sommelier · Fachartikel",g:["Weinkarte","Gastronomie"],x:1},
+    {t:"Events",i:"🎟",n:"Meininger's Finest 100",p:"Messe · Verkostung der besten Weine",g:["Messe","Wein"]},
+    {t:"Events",i:"🎟",n:"Sommelier Summit",p:"Kongress · Treffpunkt der Sommeliers",g:["Kongress","Sommelier"]},
+    {t:"Events",i:"🎟",n:"ProWein",p:"Messe · Düsseldorf",g:["Messe","Handel"]}
+  ];
+  const CATS=["Alle","Weingut","Gastronomie","Brauerei","Brennerei","Wasser & AfG","Wissen","Events"];
+  const LBL={"Weingut":"Weingüter","Brauerei":"Brauereien","Brennerei":"Brennereien"};
+  const q=document.getElementById("q"),res=document.getElementById("results"),cnt=document.getElementById("count"),cats=document.getElementById("cats");
+  if(!q)return;
+  let cat="Alle";
+  CATS.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=LBL[c]||c;if(c===cat)b.className="on";b.onclick=()=>{cat=c;cats.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));run()};cats.appendChild(b)});
+  const esc=s=>s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+  const hl=(s,words)=>{let h=esc(s);words.forEach(w=>{if(w.length>1)h=h.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>")});return h};
+  function run(){
+    const t0=performance.now();
+    const words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const hits=DATA.filter(d=>(cat==="Alle"||d.t===cat)&&words.every(w=>(d.n+" "+d.p+" "+d.t+" "+d.g.join(" ")).toLowerCase().includes(w)));
+    const ms=Math.max(.01,(performance.now()-t0)/1000).toFixed(2);
+    cnt.textContent=hits.length+" Treffer · "+ms.replace(".",",")+" Sek.";
+    res.innerHTML=hits.length?hits.slice(0,8).map(d=>`<div class="res"><div class="av">${d.i}</div><div><div class="type">${esc(LBL[d.t]||d.t)}</div><h4>${hl(d.n,words)}${d.x?' <span style="font-weight:400;color:#8e8e93;font-size:12px">(Beispiel)</span>':""}</h4><p>${hl(d.p,words)}</p><div class="tags">${d.g.map(g=>`<span>${hl(g,words)}</span>`).join("")}</div></div></div>`).join(""):`<div class="empty">Keine Treffer in den Demo-Daten. Später durchsucht die KI hier rund 1,95 Mio. Seiten.</div>`;
+  }
+  q.addEventListener("input",run);
+  document.querySelectorAll(".sugg button").forEach(b=>b.onclick=()=>{q.value=b.textContent;run();q.focus()});
+  run();
+})();
+
+/* ---------- 02 Community: eigener Bereich (Vorschau) ---------- */
+(function(){
+  const T={
+    "Weingut":{av:"P",n:"Quinta da Plansel",p:"Weingut · Montemor-o-Novo, Alentejo · Portugal",f:[["Über uns","Geschichte, Lage, Philosophie – Text und Bilder"],["Weine & Jahrgänge","Sortiment, Rebsorten, Preise, Auszeichnungen"],["Besuch & Verkostung","Termine, Führungen, Anfahrt"],["Kontakt","Ansprechpartner, Händleranfragen"]]},
+    "Restaurant":{av:"R",n:"Ihr Restaurant",p:"Gastronomie · Ort",f:[["Küche & Weinkarte","Speisekarte hochladen, Weine verknüpfen"],["Öffnungszeiten","Tage, Uhrzeiten, Ruhetage"],["Reservierung","Telefon, Link oder Formular"],["Gesucht","Neue Weine, Lieferanten, Personal"]]},
+    "Produzent":{av:"B",n:"Ihre Brauerei / Brennerei",p:"Produzent · Ort",f:[["Produkte","Biere, Brände, Gins – mit Bildern"],["Herkunft & Handwerk","Rohstoffe, Verfahren, Team"],["Bezugsquellen","Händler, Online-Shop, Gastronomie"],["Kontakt","Vertrieb und Presse"]]},
+    "Wasser & AfG":{av:"W",n:"Ihre Quelle / Kelterei",p:"Wasser & alkoholfreie Getränke · Ort",f:[["Quelle & Mineralprofil","Analysewerte, z. B. natriumarm"],["Sorten","Still, medium, spritzig, Schorlen, Säfte"],["Bezugsquellen","Handel, Gastronomie, Lieferdienst"],["Kontakt","Vertrieb"]]}
+  };
+  const tabs=document.getElementById("mockTabs");if(!tabs)return;
+  const $=id=>document.getElementById(id);
+  function show(k){const d=T[k];$("mAv").textContent=d.av;$("mName").textContent=d.n;$("mPlace").textContent=d.p;
+    $("mFields").innerHTML=d.f.map(([l,v])=>`<div class="field"><label>${l}</label><div contenteditable="true" spellcheck="false">${v}</div></div>`).join("");
+    tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))}
+  Object.keys(T).forEach(k=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b)});
+  show("Weingut");
+  $("mSave").onclick=()=>{$("toast").textContent="Demo: Im fertigen Portal wären die Änderungen jetzt sofort online sichtbar.";setTimeout(()=>$("toast").textContent="",4000)};
+})();
+</script>
+</body>
+</html>
