@@ -268,6 +268,40 @@
   .pk .btn{margin-top:auto;justify-content:center}
   @media (max-width:900px){.dd,.pk{grid-template-columns:1fr}}
 
+  /* Preisvergleich */
+  .pv-head{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:40px}
+  .pv-head .sec-head{margin-bottom:0}
+  .assume{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font:14px/1.6 var(--sans)}
+  .assume b{display:block;font:700 17px var(--head);margin-bottom:6px}
+  .bars{border:1px solid var(--line);border-radius:14px;padding:28px 32px;background:#fff}
+  .bars h3{font:700 22px var(--head);margin-bottom:4px}
+  .bars .cap{font:13.5px var(--sans);color:var(--muted);margin-bottom:22px}
+  .bar{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:16px;padding:7px 0;font:14.5px var(--sans);cursor:default}
+  .bar .lbl2{font-weight:600}
+  .bar .track{height:22px;background:var(--paper);border-radius:4px;position:relative}
+  .bar .fill{height:100%;background:var(--bordeaux);border-radius:0 4px 4px 0}
+  .bar.ref .fill{background:#23366e}
+  .bar .val{font-weight:700;font-variant-numeric:tabular-nums}
+  .bar .val small{font-weight:400;color:var(--muted);margin-left:6px}
+  .bar:hover .fill{filter:brightness(1.15)}
+  .bars .axis{display:grid;grid-template-columns:150px 1fr 120px;gap:16px;font:11.5px var(--sans);color:var(--muted);margin-top:6px}
+  .bars .axis div{display:flex;justify-content:space-between}
+  table.ct td.num,table.ct th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.ct tr.sum td,table.ct tr.sum th{font-weight:700;background:var(--gold-lt)}
+  table.ct tr.total td,table.ct tr.total th{font-weight:700;font-size:16px;background:var(--ink);color:#fff}
+  table.ct tr.total td.eu{background:#23366e}
+  .src-tag{display:inline-block;font:600 10px var(--sans);padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px}
+  .src-tag.q{background:#e6eefc;color:#23366e}
+  .src-tag.e{background:var(--gold-lt);color:#8a6a2e}
+  .insights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ins{border-radius:12px;padding:24px;background:#fff;border:1px solid var(--line)}
+  .ins .big{font:700 34px/1 var(--head);color:var(--bordeaux)}
+  .ins h4{font:700 17px var(--head);margin:10px 0 6px}
+  .ins p{font:14px/1.55 var(--sans);color:var(--muted)}
+  .sources{margin-top:28px;font:12.5px/1.6 var(--sans);color:var(--muted)}
+  @media (max-width:1080px){.pv-head{grid-template-columns:1fr}.insights{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.bar,.bars .axis{grid-template-columns:90px 1fr 70px;gap:10px}.bar .val small{display:none}.bars{padding:22px 18px}.insights{grid-template-columns:1fr}}
+
   /* Etiketten-Generator */
   .lbl-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:44px}
   .lbl-intro .sec-head{margin-bottom:0}
@@ -387,7 +421,7 @@
       <a href="#maerkte">Asiatische Märkte</a>
       <a href="#etiketten">Etiketten-KI</a>
       <a href="#events">Events</a>
-      <a href="#kontakt">Market Intelligence</a>
+      <a href="#preisvergleich">Market Intelligence</a>
     </nav>
     <div class="hdr-cta">
       <a href="#kontakt" class="btn btn-s btn-sm">Login</a>
@@ -835,17 +869,101 @@ function showLbl(k){
 }
 document.querySelectorAll('.lbl').forEach(b=>b.addEventListener('click',()=>showLbl(b.dataset.m)));
 showLbl('cn');
-document.querySelectorAll('.star[aria-expanded]').forEach(b=>b.addEventListener('click',()=>{
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.star[aria-expanded]'); if(!b)return;
   const r=b.closest('tr').nextElementSibling; if(!r||!r.classList.contains('more'))return;
   r.hidden=!r.hidden; b.setAttribute('aria-expanded',String(!r.hidden)); b.classList.toggle('open',!r.hidden);
-}));
+});
 </script>
+
+<!-- PREISVERGLEICH -->
+<section id="preisvergleich" class="steps-bg">
+  <div class="wrap">
+    <div class="pv-head">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="no">06</span>Market Intelligence · Preise &amp; Verbraucher</div>
+        <h2>Was kostet derselbe Wein in Asien?</h2>
+        <p>Ein Wein, sechs Märkte, alle Werte in Euro: So entsteht aus 4,80 € ab Weingut der Preis im Regal – und so unterschiedlich kaufen Verbraucher in Europa und Asien.</p>
+      </div>
+      <div class="assume"><b>Rechenbeispiel</b>Riesling Reserve · 0,75 l · 12,5 % vol.<br>Exportpreis ab Weingut <b style="display:inline;font:700 15px var(--sans);color:var(--bordeaux)">4,80 €</b><br>Wechselkurse vereinfacht: 1 € ≈ 165 ¥ ≈ 1,50 S$</div>
+    </div>
+
+    <!-- Balken -->
+    <div class="bars" role="img" aria-label="Regalpreis ca. je Markt: Deutschland 10 Euro, Japan 14, Südkorea 18, China 19, Singapur 23, Indien ab 30 Euro">
+      <h3>Regalpreis im Vergleich</h3>
+      <div class="cap">Ungefährer Endverbraucherpreis derselben Flasche, inklusive Steuern · Fahren Sie über einen Balken für Details</div>
+      <div class="bar ref" title="Deutschland: ca. 10 € – keine Weinsteuer auf Stillwein, 19 % MwSt."><span class="lbl2">🇩🇪 Deutschland</span><div class="track"><div class="fill" style="width:31%"></div></div><span class="val">≈ 10 €<small>2,1×</small></span></div>
+      <div class="bar" title="Japan: ca. 14 € – 0 % Zoll dank EU-Japan-Abkommen, Alkoholsteuer ca. 0,45 €, 10 % Verbrauchsteuer"><span class="lbl2">🇯🇵 Japan</span><div class="track"><div class="fill" style="width:44%"></div></div><span class="val">≈ 14 €<small>3,0×</small></span></div>
+      <div class="bar" title="Südkorea: ca. 18 € – 0 % Zoll dank EU-Korea-Abkommen, aber 30 % Alkoholsteuer + Bildungssteuer + 10 % MwSt."><span class="lbl2">🇰🇷 Südkorea</span><div class="track"><div class="fill" style="width:56%"></div></div><span class="val">≈ 18 €<small>3,8×</small></span></div>
+      <div class="bar" title="China: ca. 19 € – 14 % Zoll, 10 % Konsumsteuer, 13 % MwSt., lange Handelskette"><span class="lbl2">🇨🇳 China</span><div class="track"><div class="fill" style="width:59%"></div></div><span class="val">≈ 19 €<small>3,9×</small></span></div>
+      <div class="bar" title="Singapur: ca. 23 € – kein Zoll, aber 88 S$ Verbrauchsteuer pro Liter reinem Alkohol + 9 % GST"><span class="lbl2">🇸🇬 Singapur</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="val">≈ 23 €<small>4,7×</small></span></div>
+      <div class="bar" title="Indien: ab ca. 30 € – heute bis 150 % Zoll plus Steuern der Bundesstaaten; Senkung durch EU-Indien-Abkommen beschlossen"><span class="lbl2">🇮🇳 Indien</span><div class="track"><div class="fill" style="width:94%"></div></div><span class="val">ab 30 €<small>6×+</small></span></div>
+      <div class="axis"><span></span><div><span>0 €</span><span>8 €</span><span>16 €</span><span>24 €</span><span>32 €</span></div><span></span></div>
+    </div>
+
+    <!-- A Preisaufbau -->
+    <div class="block" id="p-a">
+      <div class="block-h"><span class="k">A</span><h3>So entsteht der Preis – Schritt für Schritt</h3></div>
+      <p class="sub">Alle Beträge in Euro pro Flasche. Zölle und Steuern nach öffentlichen Quellen, Handelsspannen als typische Annahme. <span class="star" aria-hidden="true" style="cursor:default">*</span> = Vertiefung anklicken.</p>
+      <div class="tscroll"><table class="ct" style="min-width:920px">
+        <thead><tr><th>Stufe</th><th class="eu num">🇩🇪 Deutschland</th><th class="as num">🇨🇳 China</th><th class="as num">🇯🇵 Japan</th><th class="as num">🇰🇷 Südkorea</th><th class="as num">🇸🇬 Singapur</th><th class="as num">🇮🇳 Indien</th></tr></thead>
+        <tbody>
+          <tr><th>Ab Weingut</th><td class="eu num">4,80</td><td class="num">4,80</td><td class="num">4,80</td><td class="num">4,80</td><td class="num">4,80</td><td class="num">4,80</td></tr>
+          <tr><th>Transport &amp; Versicherung</th><td class="eu num">0,30</td><td class="num">0,60</td><td class="num">0,60</td><td class="num">0,60</td><td class="num">0,60</td><td class="num">0,60</td></tr>
+          <tr><th>Einfuhrzoll <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu num">–</td><td class="num">0,76<br><small>14 %</small></td><td class="num">0,00<br><small>EU-Abkommen</small></td><td class="num">0,00<br><small>EU-Abkommen</small></td><td class="num">0,00</td><td class="num">8,10<br><small>150 %</small></td></tr>
+          <tr class="more" hidden><td colspan="7"><b>Vertiefung:</b> Mit <b>Japan</b> (seit 2019) und <b>Südkorea</b> (seit 2011) hat die EU Freihandelsabkommen – deutscher Wein kommt dort zollfrei an. Konkurrenten ohne Abkommen zahlen mehr. <b>China</b> erhebt für EU-Wein den Standardzoll von 14 %, während z. B. Chile, Neuseeland und Australien zollfrei liefern – ein Wettbewerbsnachteil. <b>Indien</b>: Der Zoll von bis zu 150 % soll laut EU-Indien-Abkommen schrittweise auf 20–30 % sinken. Dann fällt der Regalpreis in Indien auf etwa die Hälfte.</td></tr>
+          <tr><th>Alkohol- / Verbrauchsteuer <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu num">–<br><small>keine auf Stillwein</small></td><td class="num">0,68<br><small>10 %</small></td><td class="num">0,45<br><small>100 ¥/l</small></td><td class="num">1,78<br><small>30 % + Bildung</small></td><td class="num">5,50<br><small>88 S$/l Alkohol</small></td><td class="num">variiert<br><small>je Bundesstaat</small></td></tr>
+          <tr class="more" hidden><td colspan="7"><b>Vertiefung:</b> <b>Singapur</b> besteuert den reinen Alkohol: Ein Riesling mit 9 % vol. zahlt rund 4 € statt 5,50 € – <b>leichte deutsche Weine sind hier im Vorteil</b>. Auch <b>Japan</b> rechnet pro Liter, die Steuer ist dort sehr niedrig. <b>Südkorea</b> rechnet in Prozent vom Einfuhrwert: 30 % Alkoholsteuer plus 10 % davon als Bildungssteuer – teure Weine werden also überproportional teurer. In <b>China</b> wird die Konsumsteuer auf (Warenwert + Zoll) ÷ 0,9 berechnet.</td></tr>
+          <tr class="sum"><th>Kosten im Zielland</th><td class="eu num">5,10</td><td class="num">6,84</td><td class="num">5,85</td><td class="num">7,18</td><td class="num">10,90</td><td class="num">13,50+</td></tr>
+          <tr><th>Handelskette <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button><br><small style="font-weight:400;color:var(--muted)">Importeur · Großhandel · Handel</small></th><td class="eu num">× 1,65</td><td class="num">× 2,4</td><td class="num">× 2,2</td><td class="num">× 2,3</td><td class="num">× 1,9</td><td class="num">× 2,0</td></tr>
+          <tr class="more" hidden><td colspan="7"><b>Vertiefung:</b> In Asien sind die Wege länger: Importeur, regionaler Distributor, Groß- und Einzelhandel verdienen jeweils mit. Dazu kommen Lagerung in klimatisierten Lagern (Hitze!), Registrierung, Etikettierung, Marketing und kleinere Mengen. In Deutschland drückt der Lebensmittelhandel die Spannen. <b>Annahmen</b> – je nach Kanal (Online, Hotel, Restaurant) kann der Faktor deutlich höher oder niedriger sein.</td></tr>
+          <tr><th>Mehrwertsteuer</th><td class="eu num">19 %</td><td class="num">13 %</td><td class="num">10 %</td><td class="num">10 %</td><td class="num">9 %</td><td class="num">je Staat</td></tr>
+          <tr class="total"><th>Regalpreis ca.</th><td class="eu num">≈ 10 €</td><td class="num">≈ 19 €</td><td class="num">≈ 14 €</td><td class="num">≈ 18 €</td><td class="num">≈ 23 €</td><td class="num">ab 30 €</td></tr>
+          <tr><th>Faktor zu „ab Weingut“</th><td class="eu num">2,1×</td><td class="num">3,9×</td><td class="num">3,0×</td><td class="num">3,8×</td><td class="num">4,7×</td><td class="num">6×+</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- B Verbraucher -->
+    <div class="block" id="p-b">
+      <div class="block-h"><span class="k">B</span><h3>Verbraucherverhalten: Europa vs. Asien</h3></div>
+      <p class="sub"><span class="src-tag q">Q</span> = Zahl aus Quelle &nbsp; <span class="src-tag e">E</span> = Einschätzung aus Marktbeobachtung, wird mit Importeuren vor Ort geprüft</p>
+      <div class="tscroll"><table class="ct" style="min-width:920px">
+        <thead><tr><th>Thema</th><th class="eu">🇩🇪 Deutschland</th><th class="as">🇨🇳 China</th><th class="as">🇯🇵 Japan</th><th class="as">🇰🇷 Südkorea</th></tr></thead>
+        <tbody>
+          <tr><th>Weinkonsum pro Kopf <small style="font-weight:400">(ab 15 J., 2025)</small></th><td class="eu">24,6 Liter <span class="src-tag q">Q</span></td><td>0,4 Liter <span class="src-tag q">Q</span></td><td>3,0 Liter <span class="src-tag q">Q</span></td><td>deutlich unter Japan <span class="src-tag e">E</span></td></tr>
+          <tr><th>Marktgröße 2025 <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">≈ 2,4 Mrd. Flaschen <span class="src-tag q">Q</span></td><td>≈ 640 Mio. Flaschen <span class="src-tag q">Q</span></td><td>≈ 440 Mio. Flaschen <span class="src-tag q">Q</span></td><td>kleiner, aber wachsend <span class="src-tag e">E</span></td></tr>
+          <tr class="more" hidden><td colspan="5"><b>Vertiefung:</b> Umgerechnet aus OIV-Daten 2025: Deutschland 17,8 Mio. Hektoliter (−4 %), China 4,8 Mio. hl (−13 %), Japan 3,3 Mio. hl (+7 %). Chinas Markt schrumpft seit Jahren stark – aber das Premium- und Geschenksegment bleibt, und es gibt kaum deutsche Konkurrenz. Japan wächst als einziger der großen asiatischen Märkte wieder.</td></tr>
+          <tr><th>Typischer Preis pro Flasche</th><td class="eu">≈ 3 € im Lebensmittelhandel <span class="src-tag q">Q</span></td><td>15–40 € für Importwein <span class="src-tag e">E</span></td><td>10–25 € <span class="src-tag e">E</span></td><td>13–20 € Wunschpreis <span class="src-tag q">Q</span></td></tr>
+          <tr><th>Preis als Signal <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Preis-Leistung, Aktionen</td><td>Teuer = gut, zu billig wirkt unseriös</td><td>Fairer Preis für echte Qualität</td><td>Trend und Bewertungen</td></tr>
+          <tr class="more" hidden><td colspan="5"><b>Vertiefung:</b> Ein Wein, der in Deutschland für 6,99 € im Regal steht, kann in China als Geschenk für 30 € besser laufen als für 15 € – weil der Preis Wertschätzung ausdrückt. Wichtig ist dann eine Aufmachung, die den Preis rechtfertigt (Verpackung, Medaille, Herkunft). Gleichzeitig sollten Preise online nicht zu weit auseinanderliegen: Chinesische Käufer vergleichen über Plattformen.</td></tr>
+          <tr><th>Wichtigster Kaufanlass</th><td class="eu">Alltag, Essen zu Hause</td><td>Geschenk, Bankett, Feiertag</td><td>Essen, Restaurant, Geschenk zum Jahresende</td><td>Feier, Selbstbelohnung, Treffen mit Freunden</td></tr>
+          <tr><th>Wo gekauft wird</th><td class="eu">Supermarkt und Discounter</td><td>Online, Live-Shopping, Fachhandel</td><td>Supermarkt, Konbini, Online</td><td>Convenience-Store, Großmarkt</td></tr>
+          <tr><th>Wer kauft</th><td class="eu">Breite Bevölkerung, eher älter</td><td>Städtische Mittel- und Oberschicht</td><td>Breite Schicht, viele Frauen</td><td>Jüngere Erwachsene, 20–40 Jahre</td></tr>
+          <tr><th>Trend</th><td class="eu">Konsum sinkt</td><td>Volumen sinkt, Premium bleibt</td><td>Wächst wieder</td><td>Sekt, Rosé, leichte Weine gefragt</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- C Erkenntnisse -->
+    <div class="block" id="p-c">
+      <div class="block-h"><span class="k">C</span><h3>Was das für deutsche Weingüter heißt</h3></div>
+      <div class="insights">
+        <div class="ins"><div class="big">2–5×</div><h4>Gleicher Wein, höherer Preis</h4><p>In Asien kostet die Flasche zwei- bis fünfmal so viel wie hier. Der Wein muss diesen Preis durch Aufmachung und Geschichte tragen.</p></div>
+        <div class="ins"><div class="big">0 %</div><h4>Zollvorteil nutzen</h4><p>In Japan und Südkorea ist deutscher Wein zollfrei. Das sind die einfachsten Einstiegsmärkte.</p></div>
+        <div class="ins"><div class="big">9 %</div><h4>Leicht ist günstig</h4><p>Wo der Alkohol besteuert wird (Singapur, Japan), sparen leichte Rieslinge Steuern – ein echter deutscher Vorteil.</p></div>
+        <div class="ins"><div class="big">€€€</div><h4>Nicht zu billig anbieten</h4><p>In China gilt der Preis als Qualitätssignal. Premium-Aufmachung lohnt sich mehr als ein niedriger Preis.</p></div>
+      </div>
+      <div class="sources"><b>Quellen:</b> OIV – State of the World Wine Sector 2025 (Konsum, Pro-Kopf-Werte) · Meininger Weinwirtschaft / Deutsches Weininstitut (Durchschnittspreis Deutschland 4,08 €/l, 2023) · China Briefing 2026 (Zoll und Steuern China) · TTB (Steuern Südkorea) · Japanischer Zoll / Liquor Tax (Japan) · Singapore Customs (Verbrauchsteuer 88 S$/l Alkohol, 9 % GST) · Europäische Kommission (EU-Indien-Abkommen) · Choi et al. 2023 (Preisbereitschaft Südkorea).<br>Rechenbeispiel mit vereinfachten Annahmen, Stand Dezember 2026, ohne Gewähr. Wechselkurse, Steuern und Handelsspannen ändern sich – Meininger erstellt für jedes Weingut eine individuelle Kalkulation.</div>
+    </div>
+  </div>
+</section>
 
 <!-- PREIS -->
 <section id="preise" class="pricing">
   <div class="wrap grid">
     <div class="sec-head" style="margin-bottom:0">
-      <div class="eyebrow"><span class="no">06</span>For Wineries</div>
+      <div class="eyebrow"><span class="no">07</span>For Wineries</div>
       <h2 style="color:#fff">Ein Wein. Ein Preis. Ein Zugang zu Asien.</h2>
       <p>Ohne eigene Exportabteilung, ohne Messestand in Shanghai: Das Weingut reicht ein, die Plattform übernimmt Bewertung, Übersetzung und Präsentation gegenüber Importeuren.</p>
       <p style="margin-top:24px;font:14px var(--sans);color:#9a9a9a">Erste Verkostung: Frühjahr 2027 · Anmeldeschluss folgt</p>
@@ -872,7 +990,7 @@ document.querySelectorAll('.star[aria-expanded]').forEach(b=>b.addEventListener(
 <section id="events">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow"><span class="no">07</span>Events</div>
+      <div class="eyebrow"><span class="no">08</span>Events</div>
       <h2>Begegnungen, die zu Aufträgen werden</h2>
     </div>
     <div class="events">
@@ -888,7 +1006,7 @@ document.querySelectorAll('.star[aria-expanded]').forEach(b=>b.addEventListener(
   <div class="wrap contact">
     <div>
       <div class="sec-head" style="margin-bottom:32px">
-        <div class="eyebrow"><span class="no">08</span>Kontakt · 联系我们 · お問い合わせ · 문의</div>
+        <div class="eyebrow"><span class="no">09</span>Kontakt · 联系我们 · お問い合わせ · 문의</div>
         <h2>Sprechen Sie mit uns – auf Ihrem Kanal</h2>
         <p>Asiatische Geschäftspartner kommunizieren über Messenger. Wir auch.</p>
       </div>
