@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meininger Wine Bridge – From German Vineyards to Asian Markets (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordeaux:#940040;      /* Meininger Primärfarbe */
+    --bordeaux-dk:#6e0030;
+    --wine:#9E284A;          /* MUNDUS VINI Sekundär */
+    --green:#156539;         /* Meininger Grün */
+    --gold:#B8924A;          /* Akzent für Asien: Gold = Wertigkeit */
+    --gold-lt:#F3EBDD;
+    --ink:#111111;
+    --muted:#5b5b5b;
+    --line:#E4DED6;
+    --paper:#FBF8F4;
+    --white:#ffffff;
+    --r:6px;
+    --serif:"IBM Plex Serif","Noto Serif SC",Georgia,serif;
+    --head:"Playfair Display","Noto Serif SC",Georgia,serif;
+    --sans:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;
+    --cjk:"Noto Serif SC","Hiragino Mincho ProN","Yu Mincho",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--serif);color:var(--ink);background:var(--white);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Entwurfs-Hinweis */
+  .draft{background:var(--ink);color:#fff;font:500 12px/1 var(--sans);letter-spacing:.06em;text-align:center;padding:8px 12px}
+  .draft b{color:var(--gold)}
+
+  /* Topbar */
+  .topbar{border-bottom:1px solid var(--line);font:13px var(--sans);color:var(--muted)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+  .lang{display:flex;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px}
+  .lang a{padding:3px 11px;border-radius:999px;font-size:12.5px}
+  .lang a.on{background:var(--bordeaux);color:#fff}
+  .lang a.soon{opacity:.55}
+  .topbar .meta{display:flex;gap:18px}
+
+  /* Header */
+  header.main{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.main .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:42px;height:42px;border-radius:50%;background:var(--bordeaux);display:grid;place-items:center;color:#fff;font:700 20px var(--head)}
+  .brand .txt{line-height:1.05}
+  .brand .txt strong{display:block;font:700 19px var(--head);letter-spacing:.14em;color:var(--bordeaux)}
+  .brand .txt span{font:500 11px var(--sans);letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+  nav.primary{display:flex;gap:22px;font:500 14px var(--sans)}
+  nav.primary a{padding:6px 0;border-bottom:2px solid transparent}
+  nav.primary a:hover{border-color:var(--bordeaux);color:var(--bordeaux)}
+  .hdr-cta{display:flex;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:600 14.5px var(--sans);padding:12px 20px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn-p{background:var(--bordeaux);color:#fff;box-shadow:0 1px 1px rgba(0,0,0,.16)}
+  .btn-p:hover{background:var(--bordeaux-dk)}
+  .btn-s{background:#fff;color:var(--wine);border-color:var(--wine)}
+  .btn-s:hover{background:var(--wine);color:#fff}
+  .btn-g{background:var(--gold);color:#fff}
+  .btn-sm{padding:8px 14px;font-size:13px}
+  .burger{display:none}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--paper),#fff)}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+  .eyebrow{font:600 12px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font:700 clamp(38px,5vw,60px)/1.08 var(--head);margin:18px 0 20px;color:var(--ink)}
+  .hero h1 em{font-style:italic;color:var(--bordeaux)}
+  .hero p.lead{font-size:19px;color:#333;max-width:560px}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero .facts{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+  .hero .facts div strong{display:block;font:700 28px var(--head);color:var(--bordeaux)}
+  .hero .facts div span{font:13px var(--sans);color:var(--muted)}
+  .cjk-v{position:absolute;right:28px;top:60px;writing-mode:vertical-rl;font:700 22px var(--cjk);letter-spacing:.5em;color:var(--gold);opacity:.55}
+  .bridge-svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;opacity:.9;pointer-events:none}
+
+  /* Wine card (hero) */
+  .wcard{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -30px rgba(80,0,30,.35);overflow:hidden}
+  .wcard .top{display:flex;gap:20px;padding:24px;background:linear-gradient(135deg,#fff 50%,var(--gold-lt))}
+  .bottle{width:64px;flex:none}
+  .wcard h3{font:700 22px var(--head)}
+  .wcard .sub{font:13px var(--sans);color:var(--muted);margin-top:2px}
+  .score{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 13px var(--sans)}
+  .score b{background:var(--bordeaux);color:#fff;border-radius:999px;padding:4px 12px;font-size:15px}
+  .seal{margin-left:auto;width:74px;height:74px;flex:none}
+  .wcard dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .wcard dl div{padding:12px 24px;border-bottom:1px solid var(--line);font:13px var(--sans)}
+  .wcard dl div:nth-child(odd){border-right:1px solid var(--line)}
+  .wcard dt{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+  .wcard dd{font-weight:600;font-size:15px}
+  .locked{filter:blur(5px);user-select:none}
+  .lock-note{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--paper);font:13px var(--sans);color:var(--muted)}
+  .lock-note a{color:var(--bordeaux);font-weight:600;margin-left:auto}
+
+  /* Trust strip */
+  .trust{background:var(--bordeaux);color:#fff}
+  .trust .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 24px;font:500 14px var(--sans);flex-wrap:wrap}
+  .trust .wrap div{display:flex;align-items:center;gap:10px}
+  .trust svg{flex:none}
+
+  /* Sections */
+  section{padding:96px 0}
+  .sec-head{max-width:720px;margin-bottom:52px}
+  .sec-head h2{font:700 clamp(30px,3.6vw,42px)/1.15 var(--head);margin-top:12px}
+  .sec-head p{color:var(--muted);margin-top:14px;font-size:18px}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+
+  /* Audiences */
+  .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .aud article{border:1px solid var(--line);border-radius:12px;padding:36px 32px;background:#fff;display:flex;flex-direction:column;transition:.2s}
+  .aud article:hover{border-color:var(--bordeaux);box-shadow:0 20px 40px -24px rgba(148,0,64,.4)}
+  .aud .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--gold-lt);color:var(--bordeaux);margin-bottom:22px}
+  .aud .tag{font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .aud h3{font:700 26px var(--head);margin:6px 0 12px}
+  .aud ul{list-style:none;margin:8px 0 28px;font-size:15.5px}
+  .aud li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+  .aud li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--bordeaux)}
+  .aud .btn{margin-top:auto;align-self:flex-start}
+  .aud article.feat{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .aud article.feat .ico{background:rgba(184,146,74,.18);color:var(--gold)}
+  .aud article.feat li{border-color:rgba(255,255,255,.15)}
+  .aud article.feat li:before{background:var(--gold)}
+
+  /* Steps */
+  .steps-bg{background:var(--paper)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .steps:before{content:"";position:absolute;top:34px;left:10%;right:10%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px)}
+  .step{text-align:center;padding:0 14px;position:relative}
+  .step .n{width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--bordeaux);display:grid;place-items:center;margin:0 auto 20px;font:700 24px var(--head);color:var(--bordeaux);position:relative;z-index:1}
+  .step:last-child .n{background:var(--bordeaux);color:#fff}
+  .step h4{font:700 18px var(--head);margin-bottom:8px}
+  .step p{font-size:14.5px;color:var(--muted)}
+
+  /* Wine profile */
+  .profile{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .pf-visual{background:linear-gradient(160deg,var(--bordeaux),#4a0020);border-radius:16px;padding:48px;color:#fff;position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:space-between}
+  .pf-visual .big-bottle{width:120px;margin:10px auto}
+  .pf-visual h3{font:700 34px var(--head);line-height:1.1}
+  .pf-visual .pts{font:700 64px var(--head);color:var(--gold);line-height:1}
+  .pf-visual .pts small{font-size:20px;color:#fff;opacity:.7}
+  .pf-visual .cn{position:absolute;right:-10px;bottom:-30px;font:700 180px var(--cjk);opacity:.07;line-height:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font:600 12px var(--sans);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+  .chip.gold{background:var(--gold);border-color:var(--gold)}
+  table.spec{width:100%;border-collapse:collapse;font:15px var(--sans)}
+  table.spec th,table.spec td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left}
+  table.spec th{font-weight:500;color:var(--muted);width:48%}
+  table.spec td{font-weight:600}
+  table.spec tr.vip td{color:var(--bordeaux)}
+  table.spec tr.vip td span{filter:blur(5px)}
+  .vip-badge{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--gold-lt);color:var(--gold);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;filter:none}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .actions .btn{justify-content:center}
+  .actions .btn.wide{grid-column:span 2}
+  .mini-actions{display:flex;gap:18px;margin-top:16px;font:500 14px var(--sans);color:var(--muted)}
+  .mini-actions a:hover{color:var(--bordeaux)}
+
+  /* Markets */
+  .markets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mk{border:1px solid var(--line);border-radius:12px;padding:28px;background:#fff;position:relative;overflow:hidden}
+  .mk .ch{position:absolute;right:18px;top:10px;font:700 54px var(--cjk);color:var(--gold);opacity:.22}
+  .mk h4{font:700 22px var(--head)}
+  .mk .lang-tag{font:600 12px var(--sans);color:var(--bordeaux);margin:4px 0 12px;letter-spacing:.05em}
+  .mk p{font-size:15px;color:var(--muted)}
+  .mk .ch-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .mk .ch-tags span{font:500 11.5px var(--sans);background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:4px}
+
+  /* Pricing */
+  .pricing{background:var(--ink);color:#fff}
+  .pricing .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .pricing .sec-head p{color:#bdbdbd}
+  .price-card{background:#fff;color:var(--ink);border-radius:16px;padding:40px;position:relative}
+  .price-card .ribbon{position:absolute;top:-14px;left:40px;background:var(--gold);color:#fff;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:4px}
+  .price-card .amt{font:700 64px var(--head);color:var(--bordeaux);line-height:1}
+  .price-card .amt small{font:500 16px var(--sans);color:var(--muted)}
+  .price-card ul{list-style:none;margin:24px 0 30px;columns:1}
+  .price-card li{padding:9px 0 9px 30px;position:relative;font-size:15.5px;border-bottom:1px solid var(--line)}
+  .price-card li:before{content:"✓";position:absolute;left:0;top:8px;color:var(--green);font:700 16px var(--sans)}
+  .price-card .btn{width:100%;justify-content:center}
+
+  /* Events */
+  .events{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ev{border-top:3px solid var(--bordeaux);background:var(--paper);padding:28px;border-radius:0 0 12px 12px}
+  .ev .date{font:600 13px var(--sans);color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+  .ev h4{font:700 21px var(--head);margin:8px 0}
+  .ev p{font-size:15px;color:var(--muted)}
+  .ev .place{font:500 13px var(--sans);margin-top:14px}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .channels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .chn{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font:500 15px var(--sans);transition:.15s}
+  .chn:hover{border-color:var(--bordeaux)}
+  .chn .dot{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 13px var(--sans);flex:none}
+  .chn small{display:block;color:var(--muted);font-size:12.5px}
+  .qr{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px;text-align:center}
+  .qr .code{width:170px;height:170px;margin:0 auto 18px;background:#fff;padding:10px;border-radius:8px}
+  .qr p{font:14px var(--sans);color:var(--muted)}
+
+  /* Footer */
+  footer{background:#1a0a10;color:#cfc6c9;font:14px var(--sans);padding:64px 0 28px}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  footer h5{color:#fff;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  footer li{list-style:none;padding:4px 0}
+  footer a:hover{color:#fff}
+  footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
+  footer .brand .txt strong{color:#fff}
+
+  @media (max-width:1080px){
+    nav.primary{display:none}
+    .burger{display:inline-flex}
+    .hero .wrap,.profile,.pricing .grid,.contact{grid-template-columns:1fr}
+    .aud,.markets,.events{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr 1fr;row-gap:36px}
+    .steps:before{display:none}
+    .cjk-v{display:none}
+    footer .cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    .topbar .meta{display:none}
+    .hdr-cta .btn-s{display:none}
+    .aud,.markets,.events,.channels{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .hero .facts{gap:20px;flex-wrap:wrap}
+    .wcard dl{grid-template-columns:1fr}
+    .wcard dl div:nth-child(odd){border-right:0}
+    .actions{grid-template-columns:1fr}
+    .actions .btn.wide{grid-column:auto}
+    .pf-visual{padding:32px;min-height:auto}
+    footer .cols{grid-template-columns:1fr}
+    .lang a{padding:3px 7px}
+    .btn{white-space:normal}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    header.main .wrap{height:64px}
+    .brand .mark{width:34px;height:34px;font-size:16px}
+    .brand .txt strong{font-size:15px}
+    .brand .txt span{font-size:9.5px;letter-spacing:.24em}
+    .hdr-cta .btn-p{display:none}
+    .lang a{padding:3px 6px;font-size:11.5px}
+    .hero .ctas .btn{width:100%;justify-content:center}
+  }
+  body{overflow-x:hidden}
+  .lang a{white-space:nowrap}
+  .hero .wrap>*,.profile>*,.contact>*,.pricing .grid>*{min-width:0}
+</style>
+</head>
+<body>
+
+<div class="draft">ENTWURF V1 · <b>Konzept „Meininger GOES ASIA“</b> · Texte nur Deutsch – Übersetzungen EN / 中文 / 日本語 / 한국어 folgen</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="lang" aria-label="Sprache">
+      <a href="#" class="on">DE</a>
+      <a href="#" class="soon" title="folgt">EN</a>
+      <a href="#" class="soon" title="folgt">中文</a>
+      <a href="#" class="soon" title="folgt">日本語</a>
+      <a href="#" class="soon" title="folgt">한국어</a>
+    </div>
+    <div class="meta">
+      <span>Eine Initiative des Meininger Verlags</span>
+      <span>Neustadt an der Weinstraße · Germany</span>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <a href="#" class="brand">
+      <div class="mark">M</div>
+      <div class="txt"><strong>MEININGER</strong><span>Wine Bridge</span></div>
+    </a>
+    <nav class="primary">
+      <a href="#weine">Weine entdecken</a>
+      <a href="#zielgruppen">Weingüter</a>
+      <a href="#ablauf">Wine Awards</a>
+      <a href="#maerkte">Asiatische Märkte</a>
+      <a href="#events">Events</a>
+      <a href="#kontakt">Market Intelligence</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="#kontakt" class="btn btn-s btn-sm">Login</a>
+      <a href="#preise" class="btn btn-p btn-sm">Wein einreichen</a>
+      <button class="btn btn-s btn-sm burger" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="cjk-v">德国葡萄酒 · 通往亚洲</div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">From German Vineyards to Asian Markets</div>
+      <h1>Deutsche Spitzenweine.<br><em>Geprüft</em> für Asien.</h1>
+      <p class="lead">Die digitale Exportplattform des Meininger Verlags: unabhängig verkostet, mehrsprachig präsentiert und direkt verbunden mit Importeuren in China, Japan, Korea und Südostasien.</p>
+      <div class="ctas">
+        <a href="#weine" class="btn btn-p">Weine entdecken – für Importeure</a>
+        <a href="#preise" class="btn btn-s">Wein einreichen – für Weingüter</a>
+      </div>
+      <div class="facts">
+        <div><strong>25+</strong><span>Jahre MUNDUS VINI</span></div>
+        <div><strong>40</strong><span>Länder in der Jury</span></div>
+        <div><strong>5</strong><span>Sprachen</span></div>
+        <div><strong>1</strong><span>Ansprechpartner</span></div>
+      </div>
+    </div>
+
+    <div class="wcard" aria-label="Beispiel Weinprofil">
+      <div class="top">
+        <svg class="bottle" viewBox="0 0 60 200" aria-hidden="true"><path d="M24 4h12v46c0 8 14 16 14 36v100c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-20 14-28 14-36z" fill="#e7dcb6"/><path d="M24 4h12v16H24z" fill="#940040"/><rect x="14" y="110" width="32" height="46" rx="2" fill="#fff"/><rect x="18" y="118" width="24" height="3" fill="#940040"/><rect x="18" y="126" width="18" height="2" fill="#B8924A"/></svg>
+        <div>
+          <div class="eyebrow" style="font-size:10.5px">Beispielprofil · fiktiv</div>
+          <h3>Riesling Reserve 2025</h3>
+          <div class="sub">Weingut Muster · Pfalz, Deutschland</div>
+          <div class="score"><b>92</b> / 100 Punkte</div>
+        </div>
+        <svg class="seal" viewBox="0 0 100 100" aria-label="Qualitätssiegel"><circle cx="50" cy="50" r="46" fill="#B8924A"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><text x="50" y="44" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="11" fill="#fff">ASIA</text><text x="50" y="58" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="11" fill="#fff">SELECTION</text><text x="50" y="72" text-anchor="middle" font-family="Noto Serif SC" font-size="10" fill="#fff">精选</text></svg>
+      </div>
+      <dl>
+        <div><dt>Rebsorte</dt><dd>Riesling</dd></div>
+        <div><dt>Alkohol</dt><dd>12,5 %</dd></div>
+        <div><dt>Exportmenge</dt><dd>25.000 Fl.</dd></div>
+        <div><dt>Mindestbestellung</dt><dd>600 Fl.</dd></div>
+        <div><dt>Private Label</dt><dd>Ja</dd></div>
+        <div><dt>Exportpreis</dt><dd class="locked">4,80 €</dd></div>
+      </dl>
+      <div class="lock-note">🔒 Preise nur für verifizierte Importeure <a href="#kontakt">Zugang anfragen →</a></div>
+    </div>
+  </div>
+  <svg class="bridge-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 110 C 360 20, 1080 20, 1440 110" fill="none" stroke="#B8924A" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <path d="M0 118 C 360 40, 1080 40, 1440 118" fill="none" stroke="#940040" stroke-width="1" opacity=".35"/>
+  </svg>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg> Verkostung nach MUNDUS-VINI-Standard</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg> Unabhängig &amp; neutral</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> Mehrsprachig: DE · EN · 中文 · 日本語 · 한국어</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg> Verifizierter B2B-Zugang</div>
+  </div>
+</div>
+
+<!-- ZIELGRUPPEN -->
+<section id="zielgruppen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Eine Plattform – drei Partner</div>
+      <h2>Die Brücke zwischen deutschem Weinbau und asiatischem Handel</h2>
+      <p>Jede Seite bekommt genau das, was sie braucht: Weingüter neue Absatzmärkte, Importeure geprüfte Qualität, Dienstleister passende Aufträge.</p>
+    </div>
+    <div class="aud">
+      <article>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2h8l-1 7a3 3 0 01-6 0z"/><path d="M12 12v8M8 22h8"/></svg></div>
+        <div class="tag">For Wineries</div>
+        <h3>Für Weingüter</h3>
+        <ul>
+          <li>Professionelle Verkostung &amp; Bewertung</li>
+          <li>Einschätzung des Exportpotenzials</li>
+          <li>Mehrsprachiges Produktprofil</li>
+          <li>Qualitätssiegel „Asia Selection“</li>
+          <li>Persönliche Resonanz-Auswertung</li>
+        </ul>
+        <a href="#preise" class="btn btn-p">Wein einreichen</a>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div class="tag">For Importers · 进口商</div>
+        <h3>Für Importeure</h3>
+        <ul>
+          <li>Geprüfte Weine mit Punktbewertung</li>
+          <li>Exportpreise &amp; verfügbare Mengen</li>
+          <li>Muster anfordern mit einem Klick</li>
+          <li>Private Label &amp; eigene Etiketten</li>
+          <li>Videomeeting direkt mit dem Winzer</li>
+        </ul>
+        <a href="#weine" class="btn btn-g">Als Importeur registrieren</a>
+      </article>
+      <article>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="13" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></div>
+        <div class="tag">For Partners</div>
+        <h3>Für Partner</h3>
+        <ul>
+          <li>Logistik &amp; Kühlcontainer</li>
+          <li>Verpackung &amp; Etikettendruck</li>
+          <li>Transportversicherung</li>
+          <li>Zoll, Zulassung &amp; Registrierung</li>
+          <li>Übersetzung &amp; Marketing</li>
+        </ul>
+        <a href="#kontakt" class="btn btn-s">Partner werden</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section id="ablauf" class="steps-bg">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">So funktioniert es</div>
+      <h2>Vom Weinberg zum Importeur in fünf Schritten</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Einreichen</h4><p>Das Weingut meldet seine Weine online an – 150 € pro Wein.</p></div>
+      <div class="step"><div class="n">2</div><h4>Verkosten</h4><p>Unabhängige Jury bewertet nach internationalem Standard.</p></div>
+      <div class="step"><div class="n">3</div><h4>Präsentieren</h4><p>Digitales Profil in fünf Sprachen, mit Siegel ab 88 Punkten.</p></div>
+      <div class="step"><div class="n">4</div><h4>Verbinden</h4><p>Importeure fordern Muster an, Angebote und Videomeetings.</p></div>
+      <div class="step"><div class="n">✓</div><h4>Handeln</h4><p>Direkte Geschäftsanbahnung und Auswertung der Resonanz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEINPROFIL -->
+<section id="weine">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Discover Wines · 探索葡萄酒</div>
+      <h2>Jeder Wein bekommt seine eigene Bühne</h2>
+      <p>Ein professionelles Produktprofil mit allen Daten, die ein Importeur für seine Entscheidung braucht – sensible Preise sieht nur, wer verifiziert ist.</p>
+    </div>
+    <div class="profile">
+      <div class="pf-visual">
+        <div>
+          <div class="eyebrow" style="color:#e9d6ae">Beispiel mit fiktiven Daten</div>
+          <h3 style="margin-top:12px">Riesling Reserve<br>2025</h3>
+          <div class="chips">
+            <span class="chip gold">Asia Selection</span>
+            <span class="chip">Bio-zertifiziert</span>
+            <span class="chip">Private Label</span>
+          </div>
+        </div>
+        <svg class="big-bottle" viewBox="0 0 60 200" aria-hidden="true"><path d="M24 4h12v46c0 8 14 16 14 36v100c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-20 14-28 14-36z" fill="#efe3bd"/><path d="M24 4h12v16H24z" fill="#B8924A"/><rect x="14" y="110" width="32" height="46" rx="2" fill="#fff"/><rect x="18" y="118" width="24" height="3" fill="#940040"/><rect x="18" y="126" width="18" height="2" fill="#B8924A"/><rect x="18" y="132" width="20" height="2" fill="#ccc"/></svg>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div class="pts">92<small> / 100</small></div>
+          <div style="font:13px var(--sans);opacity:.8;text-align:right">Weingut Muster<br>Pfalz · Deutschland</div>
+        </div>
+        <div class="cn">酒</div>
+      </div>
+      <div>
+        <table class="spec">
+          <tr><th>Weingut</th><td>Weingut Muster</td></tr>
+          <tr><th>Herkunft</th><td>Pfalz, Deutschland</td></tr>
+          <tr><th>Rebsorte · Jahrgang</th><td>Riesling · 2025</td></tr>
+          <tr><th>Bewertung</th><td>92 / 100 Punkte</td></tr>
+          <tr><th>Alkohol · Restzucker · Säure</th><td>12,5 % · 7,5 g/l · 6,8 g/l</td></tr>
+          <tr><th>Produktionsmenge</th><td>85.000 Flaschen</td></tr>
+          <tr class="vip"><th>Exportverfügbarkeit</th><td><span>25.000 Flaschen</span><em class="vip-badge">nur B2B</em></td></tr>
+          <tr class="vip"><th>Mindestbestellung</th><td><span>600 Flaschen</span><em class="vip-badge">nur B2B</em></td></tr>
+          <tr class="vip"><th>Exportpreis ab Weingut</th><td><span>4,80 €</span><em class="vip-badge">nur B2B</em></td></tr>
+          <tr><th>Biozertifizierung · Private Label</th><td>Ja · Ja</td></tr>
+          <tr><th>Lieferzeit</th><td>21 Tage</td></tr>
+        </table>
+        <div class="actions">
+          <a href="#kontakt" class="btn btn-p">Musterflasche anfordern</a>
+          <a href="#kontakt" class="btn btn-s">Angebot anfordern</a>
+          <a href="#kontakt" class="btn btn-s">Winzer kontaktieren</a>
+          <a href="#kontakt" class="btn btn-s">Videomeeting buchen</a>
+          <a href="#kontakt" class="btn btn-g wide">Eigenes Etikett gestalten (Private Label)</a>
+        </div>
+        <div class="mini-actions">
+          <a href="#">♡ Merken</a>
+          <a href="#">⇄ Vergleichen</a>
+          <a href="#">⤓ Datenblatt PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÄRKTE -->
+<section id="maerkte" class="steps-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Asian Markets</div>
+      <h2>Wir sprechen die Sprache Ihrer Kunden</h2>
+      <p>Jeder Markt hat eigene Kanäle, Vorlieben und Regeln. Die Plattform präsentiert Ihre Weine dort, wo Einkäufer tatsächlich suchen.</p>
+    </div>
+    <div class="markets">
+      <div class="mk"><div class="ch">中</div><h4>China</h4><div class="lang-tag">中文 · Vereinfachtes Chinesisch</div><p>Größter Importmarkt der Region. Rückettikett auf Chinesisch ist Pflicht – wir bereiten es vor.</p><div class="ch-tags"><span>WeChat</span><span>Tmall</span><span>ProWine Shanghai</span></div></div>
+      <div class="mk"><div class="ch">日</div><h4>Japan</h4><div class="lang-tag">日本語</div><p>Hohe Wertschätzung für Riesling und Präzision. Ideal für Weine zu Sushi und Kaiseki.</p><div class="ch-tags"><span>LINE</span><span>Fachhandel</span><span>Gastronomie</span></div></div>
+      <div class="mk"><div class="ch">韓</div><h4>Südkorea</h4><div class="lang-tag">한국어</div><p>Wachsender Weinmarkt mit junger, digital-affiner Käuferschaft.</p><div class="ch-tags"><span>KakaoTalk</span><span>Naver</span><span>Convenience-Ketten</span></div></div>
+      <div class="mk"><div class="ch">港</div><h4>Hongkong</h4><div class="lang-tag">中文 · Traditionell / EN</div><p>Drehscheibe für den Weinhandel in ganz Asien, ohne Weinsteuer.</p><div class="ch-tags"><span>WhatsApp</span><span>Auktionen</span></div></div>
+      <div class="mk"><div class="ch">新</div><h4>Singapur</h4><div class="lang-tag">English · 中文</div><p>Tor nach Südostasien mit starker Hotel- und Gastronomieszene.</p><div class="ch-tags"><span>WhatsApp</span><span>HoReCa</span></div></div>
+      <div class="mk"><div class="ch">台</div><h4>Taiwan</h4><div class="lang-tag">中文 · Traditionell</div><p>Kenntnisreiche Weinliebhaber und eine lebendige Importszene.</p><div class="ch-tags"><span>LINE</span><span>Fachhandel</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREIS -->
+<section id="preise" class="pricing">
+  <div class="wrap grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <div class="eyebrow">For Wineries</div>
+      <h2 style="color:#fff">Ein Wein. Ein Preis. Ein Zugang zu Asien.</h2>
+      <p>Ohne eigene Exportabteilung, ohne Messestand in Shanghai: Das Weingut reicht ein, die Plattform übernimmt Bewertung, Übersetzung und Präsentation gegenüber Importeuren.</p>
+      <p style="margin-top:24px;font:14px var(--sans);color:#9a9a9a">Erste Verkostung: Frühjahr 2027 · Anmeldeschluss folgt</p>
+    </div>
+    <div class="price-card">
+      <div class="ribbon">Gründungsrunde 2027</div>
+      <div class="amt">150 € <small>pro Wein, zzgl. MwSt.</small></div>
+      <ul>
+        <li>Professionelle Verkostung und Bewertung</li>
+        <li>Einschätzung des Exportpotenzials</li>
+        <li>Digitales Produktprofil in 5 Sprachen</li>
+        <li>Präsentation gegenüber asiatischen Importeuren</li>
+        <li>Digitales Qualitätssiegel ab 88 Punkten</li>
+        <li>Vorschlag für marktgerechtes Etikett</li>
+        <li>Direkte Geschäftsanbahnung</li>
+        <li>Persönliche Auswertung der Resonanz</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-p">Jetzt Wein einreichen</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Events</div>
+      <h2>Begegnungen, die zu Aufträgen werden</h2>
+    </div>
+    <div class="events">
+      <div class="ev"><div class="date">Frühjahr 2027</div><h4>Wine Bridge Verkostung</h4><p>Die Gründungsverkostung – Basis aller Profile auf der Plattform.</p><div class="place">📍 Deutschland · Termin folgt</div></div>
+      <div class="ev"><div class="date">2027</div><h4>Digital Tasting Room Asia</h4><p>Live-Verkostung per Video mit Einkäufern aus China, Japan und Korea.</p><div class="place">🖥 Online · mit Simultanübersetzung</div></div>
+      <div class="ev"><div class="date">2027</div><h4>German Wine Night</h4><p>Präsentation der „Asia Selection“ vor Importeuren vor Ort.</p><div class="place">📍 Hongkong · Shanghai · Tokio (geplant)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="steps-bg">
+  <div class="wrap contact">
+    <div>
+      <div class="sec-head" style="margin-bottom:32px">
+        <div class="eyebrow">Kontakt · 联系我们 · お問い合わせ · 문의</div>
+        <h2>Sprechen Sie mit uns – auf Ihrem Kanal</h2>
+        <p>Asiatische Geschäftspartner kommunizieren über Messenger. Wir auch.</p>
+      </div>
+      <div class="channels">
+        <a href="#" class="chn"><span class="dot" style="background:#07C160">WC</span><span>WeChat<small>China</small></span></a>
+        <a href="#" class="chn"><span class="dot" style="background:#06C755">LINE</span><span>LINE<small>Japan · Taiwan</small></span></a>
+        <a href="#" class="chn"><span class="dot" style="background:#F7D600;color:#3a1d1d">KT</span><span>KakaoTalk<small>Südkorea</small></span></a>
+        <a href="#" class="chn"><span class="dot" style="background:#25D366">WA</span><span>WhatsApp<small>Hongkong · Singapur</small></span></a>
+        <a href="#" class="chn"><span class="dot" style="background:var(--bordeaux)">@</span><span>E-Mail<small>Antwort binnen 24 h</small></span></a>
+        <a href="#" class="chn"><span class="dot" style="background:var(--ink)">▶</span><span>Videomeeting<small>Termin online buchen</small></span></a>
+      </div>
+    </div>
+    <div class="qr">
+      <svg class="code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code Platzhalter"><rect width="29" height="29" fill="#fff"/><g fill="#111"><rect x="0" y="0" width="7" height="7"/><rect x="22" y="0" width="7" height="7"/><rect x="0" y="22" width="7" height="7"/></g><g fill="#fff"><rect x="1" y="1" width="5" height="5"/><rect x="23" y="1" width="5" height="5"/><rect x="1" y="23" width="5" height="5"/></g><g fill="#940040"><rect x="2" y="2" width="3" height="3"/><rect x="24" y="2" width="3" height="3"/><rect x="2" y="24" width="3" height="3"/></g><g fill="#111"><rect x="9" y="1" width="2" height="1"/><rect x="12" y="2" width="1" height="3"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="3" width="2" height="1"/><rect x="9" y="5" width="3" height="1"/><rect x="14" y="6" width="1" height="2"/><rect x="1" y="9" width="3" height="1"/><rect x="5" y="10" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="13" y="10" width="3" height="1"/><rect x="18" y="9" width="2" height="3"/><rect x="22" y="10" width="3" height="1"/><rect x="26" y="9" width="2" height="2"/><rect x="2" y="13" width="1" height="3"/><rect x="8" y="14" width="3" height="1"/><rect x="12" y="13" width="2" height="2"/><rect x="16" y="14" width="1" height="3"/><rect x="20" y="13" width="2" height="2"/><rect x="24" y="14" width="3" height="1"/><rect x="5" y="17" width="2" height="1"/><rect x="9" y="18" width="1" height="2"/><rect x="11" y="17" width="3" height="1"/><rect x="18" y="18" width="3" height="1"/><rect x="23" y="17" width="1" height="3"/><rect x="26" y="18" width="2" height="2"/><rect x="9" y="22" width="2" height="2"/><rect x="13" y="23" width="3" height="1"/><rect x="17" y="21" width="1" height="3"/><rect x="20" y="22" width="3" height="3"/><rect x="25" y="23" width="2" height="1"/><rect x="10" y="26" width="3" height="1"/><rect x="15" y="26" width="2" height="2"/><rect x="24" y="26" width="3" height="2"/></g></svg>
+      <p><strong style="color:var(--ink);font-family:var(--head);font-size:18px">WeChat-Kanal scannen</strong><br>扫码关注 · 公式アカウント · 채널 추가</p>
+      <p style="margin-top:10px;font-size:12px">(Platzhalter – echter QR-Code folgt)</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="#" class="brand"><div class="mark">M</div><div class="txt"><strong>MEININGER</strong><span>Wine Bridge</span></div></a>
+        <p style="margin-top:18px;max-width:300px">From German Vineyards to Asian Markets. Eine Initiative des Meininger Verlags – Partner von MUNDUS VINI.</p>
+      </div>
+      <div><h5>Plattform</h5><ul><li><a href="#weine">Weine entdecken</a></li><li><a href="#zielgruppen">Weingüter</a></li><li><a href="#ablauf">Wine Awards</a></li><li><a href="#maerkte">Asiatische Märkte</a></li></ul></div>
+      <div><h5>Für Sie</h5><ul><li><a href="#zielgruppen">Für Importeure</a></li><li><a href="#preise">Für Weingüter</a></li><li><a href="#zielgruppen">Für Partner</a></li><li><a href="#events">Events</a></li></ul></div>
+      <div><h5>Rechtliches</h5><ul><li><a href="#">Impressum</a></li><li><a href="#">Datenschutz</a></li><li><a href="#">AGB</a></li><li><a href="#">Teilnahmebedingungen</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2027 Meininger Wine Bridge · Entwurf V1, nicht veröffentlicht</span><span>DE · EN · 中文 · 日本語 · 한국어</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
