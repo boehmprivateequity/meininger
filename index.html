@@ -212,6 +212,50 @@
   footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
   footer .brand .txt strong{color:#fff}
 
+  /* Etiketten-Generator */
+  .lbl-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:44px}
+  .lbl-intro .sec-head{margin-bottom:0}
+  .ai-badge{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--sans);background:var(--ink);color:#fff;padding:6px 12px;border-radius:999px;letter-spacing:.06em}
+  .ai-badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);font-style:normal}
+  .lbl-gallery{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+  .lbl{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 8px 16px;text-align:center;cursor:pointer;transition:.2s;font-family:var(--sans)}
+  .lbl:hover{transform:translateY(-4px)}
+  .lbl.on{background:#fff;border-color:var(--bordeaux);box-shadow:0 22px 40px -24px rgba(148,0,64,.55)}
+  .lbl svg{height:230px;width:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18))}
+  .lbl .flag{font-size:18px;line-height:1}
+  .lbl strong{display:block;font:700 16px var(--head);margin-top:4px;color:var(--ink)}
+  .lbl span{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:3px}
+  .lbl-detail{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;background:#fff}
+  .lbl-detail .l{padding:36px 40px;border-right:1px solid var(--line)}
+  .lbl-detail .r{padding:36px 40px;background:var(--paper)}
+  .lbl-detail h3{font:700 26px var(--head);display:flex;align-items:center;gap:10px}
+  .lbl-detail h4{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+  .lbl-detail ul{list-style:none;font-size:15.5px}
+  .lbl-detail li{padding:6px 0 6px 24px;position:relative}
+  .lbl-detail li:before{content:"";position:absolute;left:2px;top:14px;width:10px;height:2px;background:var(--bordeaux)}
+  .lang-pill{display:inline-block;font:600 13px var(--sans);background:var(--bordeaux);color:#fff;padding:5px 12px;border-radius:6px}
+  .warn{margin-top:8px;border-left:3px solid var(--bordeaux);background:var(--paper);padding:14px 16px;border-radius:0 8px 8px 0}
+  .warn .orig{font:600 17px var(--cjk);color:var(--ink)}
+  .warn .de{font:13.5px var(--sans);color:var(--muted);margin-top:4px}
+  .tip{margin-top:22px;background:var(--ink);color:#fff;border-radius:10px;padding:18px 20px;font:14.5px/1.55 var(--sans)}
+  .tip b{color:var(--gold)}
+  .gen-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:48px}
+  .gen-steps div{border-top:2px solid var(--bordeaux);padding-top:14px;font:14px var(--sans);color:var(--muted)}
+  .gen-steps b{display:block;font:700 17px var(--head);color:var(--ink);margin-bottom:4px}
+  .lbl-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+  .lbl-foot small{font:12.5px var(--sans);color:var(--muted);max-width:640px}
+
+  @media (max-width:1080px){
+    .lbl-intro,.lbl-detail{grid-template-columns:1fr}
+    .lbl-detail .l{border-right:0;border-bottom:1px solid var(--line)}
+    .lbl-gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+    .lbl{scroll-snap-align:start}
+    .gen-steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .lbl-detail .l,.lbl-detail .r{padding:26px 22px}
+    .gen-steps{grid-template-columns:1fr}
+  }
   @media (max-width:1080px){
     nav.primary{display:none}
     .burger{display:inline-flex}
@@ -285,6 +329,7 @@
       <a href="#zielgruppen">Weingüter</a>
       <a href="#ablauf">Wine Awards</a>
       <a href="#maerkte">Asiatische Märkte</a>
+      <a href="#etiketten">Etiketten-KI</a>
       <a href="#events">Events</a>
       <a href="#kontakt">Market Intelligence</a>
     </nav>
@@ -372,6 +417,7 @@
           <li>Einschätzung des Exportpotenzials</li>
           <li>Mehrsprachiges Produktprofil</li>
           <li>Qualitätssiegel „Asia Selection“</li>
+          <li>KI-Etiketten für jeden Zielmarkt</li>
           <li>Persönliche Resonanz-Auswertung</li>
         </ul>
         <a href="#preise" class="btn btn-p">Wein einreichen</a>
@@ -498,6 +544,116 @@
     </div>
   </div>
 </section>
+
+<!-- ETIKETTEN-KI -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flute" viewBox="0 0 120 340"><path d="M50 8h20v96c0 22 24 42 24 74v142q0 12-12 12H38q-12 0-12-12V178c0-32 24-52 24-74z"/></symbol>
+    <linearGradient id="gIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9b8e"/><stop offset="1" stop-color="#f2a541"/></linearGradient>
+    <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<section id="etiketten">
+  <div class="wrap">
+    <div class="lbl-intro">
+      <div class="sec-head">
+        <div class="eyebrow">KI-Etikettengenerator · For Wineries</div>
+        <h2>Ein Wein. Sieben Märkte. Sieben Etiketten.</h2>
+        <p>Ein Etikett, das in der Pfalz überzeugt, wirkt in Shanghai, Tokio oder Seoul oft ganz anders. Jeder Markt hat eigene Vorschriften für das Rücketikett und eigene Erwartungen an das Design. Wir kennen beides.</p>
+      </div>
+      <div>
+        <span class="ai-badge"><i></i> KI-gestützt · von Experten geprüft</span>
+        <p style="font:15px var(--sans);color:var(--muted);margin-top:14px">Klicken Sie auf eine Flasche: Sie sehen, was dort auf das Etikett <b>muss</b> und was beim Kunden <b>ankommt</b>.</p>
+      </div>
+    </div>
+
+    <div class="lbl-gallery" role="tablist">
+      <!-- China -->
+      <button class="lbl on" data-m="cn" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#33503f"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#c9a24a"/><rect x="49" y="44" width="22" height="5" fill="#a50f1f"/><rect x="30" y="198" width="60" height="100" fill="#a50f1f"/><rect x="33" y="201" width="54" height="94" fill="none" stroke="#d8b25a" stroke-width=".9"/><rect x="35.5" y="203.5" width="49" height="89" fill="none" stroke="#d8b25a" stroke-width=".4"/><text x="60" y="236" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="700" font-size="15" fill="#e6c26e">雷司令</text><text x="60" y="251" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="6.5" fill="#e6c26e" letter-spacing="2">珍藏 · 2025</text><circle cx="60" cy="275" r="9" fill="#d8b25a"/><circle cx="60" cy="275" r="6.5" fill="none" stroke="#a50f1f" stroke-width=".6"/><text x="60" y="277.5" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="7" fill="#a50f1f">92</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇨🇳</div><strong>China</strong><span>Premium · Geschenk · Herkunft</span></button>
+      <!-- Japan -->
+      <button class="lbl" data-m="jp" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#4a6650"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#ebe6dc"/><rect x="30" y="198" width="60" height="100" fill="#f7f3ec"/><text x="78" y="212" style="writing-mode:vertical-rl" font-family="Noto Serif SC,serif" font-size="8.5" fill="#222" letter-spacing="1.5">リースリング</text><line x1="40" y1="212" x2="40" y2="262" stroke="#222" stroke-width=".5"/><rect x="44" y="266" width="8" height="8" fill="#c0272d"/><text x="40" y="288" font-family="IBM Plex Sans,sans-serif" font-size="4.2" fill="#555" letter-spacing="1">PFALZ 2025</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇯🇵</div><strong>Japan</strong><span>Minimalistisch · elegant · leise</span></button>
+      <!-- Südkorea -->
+      <button class="lbl" data-m="kr" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#3d5a48"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#7c6cf0"/><rect x="30" y="198" width="60" height="100" rx="3" fill="#f6d9e3"/><circle cx="60" cy="238" r="22" fill="#7c6cf0"/><path d="M30 280 q10-8 20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="2"/><text x="60" y="242" text-anchor="middle" font-family="IBM Plex Sans,Malgun Gothic,sans-serif" font-weight="700" font-size="10" fill="#fff">리슬링</text><text x="60" y="292" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="5.5" fill="#3a3a3a">RIESLING '25</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇰🇷</div><strong>Südkorea</strong><span>Zeitgemäß · designorientiert</span></button>
+      <!-- Indien -->
+      <button class="lbl" data-m="in" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#33503f"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#f26b3a"/><rect x="30" y="198" width="60" height="100" rx="4" fill="url(#gIn)"/><circle cx="80" cy="212" r="14" fill="#fff" opacity=".18"/><circle cx="38" cy="290" r="18" fill="#fff" opacity=".12"/><text x="60" y="244" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="10.5" fill="#fff" letter-spacing=".5">RIESLING</text><text x="60" y="255" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="4.3" fill="#fff" letter-spacing="1">GERMAN · CRISP · BRIGHT</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇮🇳</div><strong>Indien</strong><span>Modern · international · Lifestyle</span></button>
+      <!-- Singapur -->
+      <button class="lbl" data-m="sg" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#1d2b24"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#111"/><rect x="49" y="46" width="22" height="2" fill="#c9a24a"/><rect x="30" y="198" width="60" height="100" fill="#111"/><rect x="34" y="202" width="52" height="92" fill="none" stroke="#c9a24a" stroke-width=".7"/><path d="M60 214 l5 5 -5 5 -5-5z" fill="#c9a24a"/><text x="60" y="242" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="8.5" fill="#d9b66a" letter-spacing="1.6">RIESLING</text><text x="60" y="252" text-anchor="middle" font-family="Playfair Display,serif" font-size="5" fill="#d9b66a" letter-spacing="2.5">RESERVE</text><line x1="46" y1="262" x2="74" y2="262" stroke="#c9a24a" stroke-width=".4"/><text x="60" y="284" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="4.2" fill="#bbb" letter-spacing="1.5">PFALZ · 2025</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇸🇬</div><strong>Singapur</strong><span>Internationales Luxussegment</span></button>
+      <!-- Thailand -->
+      <button class="lbl" data-m="th" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#3e5b47"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#2f7d4f"/><rect x="30" y="198" width="60" height="100" rx="2" fill="#fbf3e0"/><path d="M42 236 q8-26 24-24 q-4 22-24 24z" fill="#2f7d4f"/><path d="M44 234 q10-10 20-20" stroke="#fbf3e0" stroke-width=".6" fill="none"/><path d="M62 238 q14-14 22-6 q-10 14-22 6z" fill="#7bb661"/><text x="60" y="260" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="8.5" fill="#1f4d33">RIESLING</text><text x="60" y="270" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="4.2" fill="#6b6b6b" letter-spacing="1">FOOD PAIRING EDITION</text><text x="60" y="288" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="4" fill="#6b6b6b">2025</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇹🇭</div><strong>Thailand</strong><span>Gastronomie · Tourismus</span></button>
+      <!-- Vietnam -->
+      <button class="lbl" data-m="vn" role="tab"><svg viewBox="0 0 120 340"><use href="#flute" fill="#33503f"/><rect x="49" y="6" width="22" height="50" rx="2" fill="#1f4fa3"/><rect x="30" y="198" width="60" height="100" fill="#fff"/><circle cx="45" cy="222" r="10" fill="#d1342c"/><rect x="58" y="210" width="26" height="22" fill="#1f4fa3"/><path d="M58 250 l14-16 14 16z" fill="#f2c230"/><text x="35" y="268" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="9" fill="#111">RIESLING</text><text x="35" y="278" font-family="IBM Plex Sans,sans-serif" font-size="4.2" fill="#555">Weingut Muster · 2025</text><rect x="34" y="180" width="4" height="135" fill="url(#shine)"/></svg><div class="flag">🇻🇳</div><strong>Vietnam</strong><span>Modernes europäisches Design</span></button>
+    </div>
+
+    <div class="lbl-detail" id="lblDetail" aria-live="polite"></div>
+
+    <div class="gen-steps">
+      <div><b>1 · Hochladen</b>Das Weingut lädt sein heutiges Etikett und die Weindaten hoch.</div>
+      <div><b>2 · Markt wählen</b>China, Japan, Korea, Indien, Singapur, Thailand, Vietnam.</div>
+      <div><b>3 · KI-Entwürfe</b>Drei Designvarianten plus fertiges Pflicht-Rücketikett in Landessprache.</div>
+      <div><b>4 · Testen</b>Meininger legt die Entwürfe Importeuren und Testkunden vor Ort vor.</div>
+      <div><b>5 · Drucken</b>Druckfertige Datei, geprüft auf die aktuellen Vorschriften.</div>
+    </div>
+
+    <div class="lbl-foot">
+      <small>Rechtliche Angaben: Auszug nach öffentlichen Quellen (u. a. GB 7718 China, FSSAI Indien, Dekret 43/2017 und 111/2021 Vietnam), Stand Dezember 2026, ohne Gewähr. Vorschriften ändern sich – jedes Etikett wird vor dem Export mit dem Importeur abgestimmt. Die Designrichtungen sind Ausgangspunkte und werden mit lokalen Importeuren und Kunden getestet. Hongkong (Wein über 10 % weitgehend befreit) und Taiwan (traditionelles Chinesisch) auf Anfrage.</small>
+      <a href="#preise" class="btn btn-p">Etikett für Asien erstellen</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const LBL={
+  cn:{f:"🇨🇳",n:"China",lang:"Chinesisch (vereinfacht) – Pflicht",
+   must:["Chinesischer Produktname","Zutaten, inkl. Schwefeldioxid","Alkoholgehalt und Füllmenge","Ursprungsland","Name, Adresse und Telefon des chinesischen Importeurs","Abfülldatum und Zuckergehalt-Stufe (trocken, halbtrocken …)"],
+   wo:"过量饮酒有害健康",wd:"„Übermäßiger Alkoholkonsum schadet der Gesundheit.“",
+   design:["Rot und Gold stehen für Glück und Wertigkeit","Herkunft zeigen: Region, Wappen, Weingut, Tradition","Medaillen und Punkte sichtbar platzieren","Geschenktauglich: hochwertige Kartons zu Festtagen","Zahl 4 meiden, die 8 gilt als Glückszahl"],
+   tip:"Neue Etikettennorm <b>GB 7718-2025</b> gilt ab März 2027. Und: Den <b>chinesischen Markennamen</b> früh schützen lassen – sonst registriert ihn ein anderer."},
+  jp:{f:"🇯🇵",n:"Japan",lang:"Japanisch – meist als Aufkleber des Importeurs",
+   must:["Warenart „果実酒“ (Fruchtwein)","Name und Adresse des Importeurs","Alkoholgehalt und Füllmenge","Ursprungsland","Zusatzstoffe, z. B. „酸化防止剤（亜硫酸塩）“ – Sulfite"],
+   wo:"20歳未満の飲酒は法律で禁止されています",wd:"„Alkohol unter 20 Jahren ist gesetzlich verboten.“",
+   design:["Viel Weißraum, klare Linien, ruhige Farben","Präzision und Handwerk zeigen statt Übertreibung","Jahreszeiten-Motive kommen gut an","Speiseempfehlung zur japanischen Küche"],
+   tip:"Riesling hat in Japan einen guten Ruf zu Sushi und Tempura – ein <b>leises, elegantes Etikett</b> passt besser als ein lautes."},
+  kr:{f:"🇰🇷",n:"Südkorea",lang:"Koreanisch (Hangul) – Aufkleber erlaubt",
+   must:["Produktname und Warenart (과실주)","Importeur mit Adresse","Alkoholgehalt, Füllmenge, Zutaten","Ursprungsland","Recycling-Kennzeichen"],
+   wo:"지나친 음주는 건강에 해롭습니다",wd:"Pflicht-Warnhinweis zu übermäßigem Trinken, Schwangerschaft bzw. Minderjährigen.",
+   design:["Zeitgemäß, grafisch, „Instagram-tauglich“","Pastell oder kräftige Akzentfarben","Kurzer, einprägsamer koreanischer Name","Starker Verkauf über Convenience-Stores"],
+   tip:"Junge koreanische Käufer entscheiden <b>am Regal und am Handy</b> – das Etikett muss auf einem Foto wirken."},
+  in:{f:"🇮🇳",n:"Indien",lang:"Englisch oder Hindi (FSSAI-Vorgaben)",
+   must:["Importeur mit FSSAI-Lizenznummer","Alkoholgehalt und Füllmenge","Ursprungsland","Allergenhinweis Sulfite (ab 10 mg/l)","Nachträglicher, nicht ablösbarer Aufkleber im Zolllager erlaubt"],
+   wo:"CONSUMPTION OF ALCOHOL IS INJURIOUS TO HEALTH",wd:"Pflicht-Warnhinweis, dazu „Be safe – don't drink and drive“.",
+   design:["Modern, international, Lifestyle","Frische Farben, klare Typografie","Englisch als Designsprache","Wein als Teil eines urbanen Lebensstils"],
+   tip:"Indien wächst schnell, die Regeln sind aber streng: <b>FSSAI-Angaben</b> müssen bei Ankunft im Hafen vollständig sein."},
+  sg:{f:"🇸🇬",n:"Singapur",lang:"Englisch",
+   must:["Name und Adresse des Importeurs","Alkoholgehalt und Füllmenge","Ursprungsland","Die Verantwortung liegt beim Importeur"],
+   wo:"Englisches Etikett genügt",wd:"Ein besonderer Alkohol-Warnhinweis ist bisher nicht vorgeschrieben – vor Export prüfen.",
+   design:["Internationales Luxussegment","Schwarz, Gold, Prägung, edle Papiere","Zurückhaltende, klassische Typografie","Hotel- und Spitzengastronomie im Blick"],
+   tip:"Singapur ist das <b>Tor nach Südostasien</b>: Ein Luxus-Etikett hier öffnet Türen nach Malaysia und Indonesien."},
+  th:{f:"🇹🇭",n:"Thailand",lang:"Thai bzw. Englisch – Warnhinweis auf Thai",
+   must:["Kennzeichnung durch Hersteller oder Importeur","Steuerbanderole der Verbrauchsteuerbehörde","Alkoholgehalt, Füllmenge, Ursprungsland","Mindestfüllmenge 175 ml"],
+   wo:"Gesundheitswarnung auf Thai",wd:"Pflicht – Thailand hat eines der strengsten Alkohol-Werbegesetze Asiens.",
+   design:["Gastronomie und Tourismus","Speisebegleitung statt Werbeversprechen","Frische, natürliche Motive","Hotels und Restaurants als Hauptkanal"],
+   tip:"Das Etikett darf <b>nicht zum Trinken animieren</b>. Wir prüfen jede Formulierung vorab."},
+  vn:{f:"🇻🇳",n:"Vietnam",lang:"Vietnamesisches Zusatzetikett – Original bleibt",
+   must:["Produktname","Verantwortliche Firma (Importeur)","Ursprung, Füllmenge, Alkoholgehalt","Lagerhinweise und Chargennummer","Warnhinweise"],
+   wo:"Dekret 43/2017 · geändert 111/2021",wd:"Pflichtangaben auf Vietnamesisch als Zusatzetikett.",
+   design:["Modernes europäisches Design","Klare Formen, kräftige Grundfarben","„Made in Germany“ deutlich zeigen","Junge, urbane Zielgruppe"],
+   tip:"Deutsche Qualität hat in Vietnam einen sehr guten Ruf – <b>Herkunft Deutschland</b> gehört groß aufs Etikett."}
+};
+function showLbl(k){
+  const d=LBL[k];
+  document.querySelectorAll('.lbl').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+  document.getElementById('lblDetail').innerHTML=
+   `<div class="l"><h3>${d.f} ${d.n}</h3>
+     <h4>Sprache des Rücketiketts</h4><span class="lang-pill">${d.lang}</span>
+     <h4>Pflichtangaben (Auszug)</h4><ul>${d.must.map(x=>`<li>${x}</li>`).join('')}</ul>
+     <h4>Warnhinweis</h4><div class="warn"><div class="orig">${d.wo}</div><div class="de">${d.wd}</div></div></div>
+    <div class="r"><h4 style="margin-top:0">Was beim Kunden ankommt</h4><ul>${d.design.map(x=>`<li>${x}</li>`).join('')}</ul>
+     <div class="tip">💡 ${d.tip}</div></div>`;
+}
+document.querySelectorAll('.lbl').forEach(b=>b.addEventListener('click',()=>showLbl(b.dataset.m)));
+showLbl('cn');
+</script>
 
 <!-- PREIS -->
 <section id="preise" class="pricing">
