@@ -54,7 +54,9 @@
   .brand .txt strong{display:block;font:700 19px var(--head);letter-spacing:.14em;color:var(--bordeaux)}
   .brand .txt span{font:500 11px var(--sans);letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
   nav.primary{display:flex;gap:22px;font:500 14px var(--sans)}
-  nav.primary a{padding:6px 0;border-bottom:2px solid transparent}
+  nav.primary a{padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+  @media (max-width:1240px){nav.primary{gap:16px;font-size:13.5px}}
+  @media (max-width:1180px){nav.primary{display:none}.burger{display:inline-flex}}
   nav.primary a:hover{border-color:var(--bordeaux);color:var(--bordeaux)}
   .hdr-cta{display:flex;gap:10px}
   .btn{display:inline-flex;align-items:center;gap:8px;font:600 14.5px var(--sans);padding:12px 20px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}
@@ -211,6 +213,60 @@
   footer a:hover{color:#fff}
   footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
   footer .brand .txt strong{color:#fff}
+
+  /* Bereichsnummern */
+  .eyebrow .no{display:inline-block;font:700 15px var(--head);letter-spacing:.04em;color:var(--bordeaux);margin-right:12px;padding-right:12px;border-right:1px solid currentColor;vertical-align:-1px}
+  .pricing .eyebrow .no{color:#fff}
+
+  /* Kultur-Tabellen */
+  .cult{margin-top:72px}
+  .cult-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+  .cult-nav a{font:600 13px var(--sans);padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .cult-nav a:hover{border-color:var(--bordeaux);color:var(--bordeaux)}
+  .cult-nav a b{color:var(--gold);margin-right:6px}
+  .legend{font:13px var(--sans);color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:6px}
+  .block{margin-top:56px;scroll-margin-top:96px}
+  .block-h{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .block-h .k{font:700 44px/1 var(--head);color:var(--gold)}
+  .block-h h3{font:700 26px var(--head)}
+  .block p.sub{color:var(--muted);font-size:16px;max-width:760px;margin-bottom:20px}
+  .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table.ct{width:100%;border-collapse:collapse;font:14.5px/1.5 var(--sans);min-width:760px}
+  table.ct thead th{background:var(--ink);color:#fff;text-align:left;padding:14px 16px;font-weight:600;font-size:13px;letter-spacing:.04em;vertical-align:bottom}
+  table.ct thead th.eu{background:#23366e}
+  table.ct thead th.as{background:var(--bordeaux)}
+  table.ct thead th small{display:block;font-weight:400;opacity:.75;font-size:11.5px;letter-spacing:0}
+  table.ct tbody th{text-align:left;padding:14px 16px;font-weight:600;width:190px;vertical-align:top;background:var(--paper);border-right:1px solid var(--line)}
+  table.ct td{padding:14px 16px;vertical-align:top;border-left:1px solid var(--line)}
+  table.ct tbody tr{border-top:1px solid var(--line)}
+  table.ct td.eu{background:#f5f7fc}
+  table.ct td.as{background:#fdf7f9}
+  table.ct .cjk{font-family:var(--cjk);color:var(--bordeaux);font-weight:600}
+  .star{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--gold);font:700 15px/1 var(--sans);cursor:pointer;vertical-align:middle;transition:.15s}
+  .star:hover,.star.open{background:var(--gold);color:#fff}
+  tr.more td{background:var(--gold-lt);border-left:3px solid var(--gold);font-size:14.5px;color:#3a3226;padding:16px 20px}
+  tr.more td b{color:var(--ink)}
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .dd > div{border-radius:12px;padding:26px 28px}
+  .dd .do{background:#eef6f0;border:1px solid #cfe5d6}
+  .dd .dont{background:#fbeeee;border:1px solid #f0d0d0}
+  .dd h4{font:700 19px var(--head);margin-bottom:12px}
+  .dd ul{list-style:none;font:15px var(--sans)}
+  .dd li{padding:7px 0 7px 28px;position:relative;border-bottom:1px dashed rgba(0,0,0,.08)}
+  .dd .do li:before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
+  .dd .dont li:before{content:"✕";position:absolute;left:2px;color:#b3261e;font-weight:700}
+  .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pk > div{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff;display:flex;flex-direction:column}
+  .pk .hl{border:2px solid var(--bordeaux);position:relative}
+  .pk .hl:before{content:"Empfehlung";position:absolute;top:-12px;left:24px;background:var(--bordeaux);color:#fff;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+  .pk h4{font:700 22px var(--head)}
+  .pk .p{font:700 36px var(--head);color:var(--bordeaux);margin:8px 0 2px}
+  .pk .p small{font:500 13px var(--sans);color:var(--muted)}
+  .pk ul{list-style:none;font:14.5px var(--sans);margin:14px 0 22px}
+  .pk li{padding:6px 0 6px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .pk li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+  .pk .btn{margin-top:auto;justify-content:center}
+  @media (max-width:900px){.dd,.pk{grid-template-columns:1fr}}
 
   /* Etiketten-Generator */
   .lbl-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:44px}
@@ -403,7 +459,7 @@
 <section id="zielgruppen">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Eine Plattform – drei Partner</div>
+      <div class="eyebrow"><span class="no">01</span>Eine Plattform – drei Partner</div>
       <h2>Die Brücke zwischen deutschem Weinbau und asiatischem Handel</h2>
       <p>Jede Seite bekommt genau das, was sie braucht: Weingüter neue Absatzmärkte, Importeure geprüfte Qualität, Dienstleister passende Aufträge.</p>
     </div>
@@ -456,7 +512,7 @@
 <section id="ablauf" class="steps-bg">
   <div class="wrap">
     <div class="sec-head center">
-      <div class="eyebrow">So funktioniert es</div>
+      <div class="eyebrow"><span class="no">02</span>So funktioniert es</div>
       <h2>Vom Weinberg zum Importeur in fünf Schritten</h2>
     </div>
     <div class="steps">
@@ -473,7 +529,7 @@
 <section id="weine">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Discover Wines · 探索葡萄酒</div>
+      <div class="eyebrow"><span class="no">03</span>Discover Wines · 探索葡萄酒</div>
       <h2>Jeder Wein bekommt seine eigene Bühne</h2>
       <p>Ein professionelles Produktprofil mit allen Daten, die ein Importeur für seine Entscheidung braucht – sensible Preise sieht nur, wer verifiziert ist.</p>
     </div>
@@ -530,7 +586,7 @@
 <section id="maerkte" class="steps-bg">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Asian Markets</div>
+      <div class="eyebrow"><span class="no">04</span>Asian Markets</div>
       <h2>Wir sprechen die Sprache Ihrer Kunden</h2>
       <p>Jeder Markt hat eigene Kanäle, Vorlieben und Regeln. Die Plattform präsentiert Ihre Weine dort, wo Einkäufer tatsächlich suchen.</p>
     </div>
@@ -558,7 +614,7 @@
   <div class="wrap">
     <div class="lbl-intro">
       <div class="sec-head">
-        <div class="eyebrow">KI-Etikettengenerator · For Wineries</div>
+        <div class="eyebrow"><span class="no">05</span>KI-Etikettengenerator · For Wineries</div>
         <h2>Ein Wein. Sieben Märkte. Sieben Etiketten.</h2>
         <p>Ein Etikett, das in der Pfalz überzeugt, wirkt in Shanghai, Tokio oder Seoul oft ganz anders. Jeder Markt hat eigene Vorschriften für das Rücketikett und eigene Erwartungen an das Design. Wir kennen beides.</p>
       </div>
@@ -593,6 +649,132 @@
       <div><b>3 · KI-Entwürfe</b>Drei Designvarianten plus fertiges Pflicht-Rücketikett in Landessprache.</div>
       <div><b>4 · Testen</b>Meininger legt die Entwürfe Importeuren und Testkunden vor Ort vor.</div>
       <div><b>5 · Drucken</b>Druckfertige Datei, geprüft auf die aktuellen Vorschriften.</div>
+    </div>
+
+    <!-- KULTURUNTERSCHIEDE -->
+    <div class="cult" id="kultur">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="eyebrow"><span class="no">05.1</span>Kulturkompass Europa ↔ Asien</div>
+        <h2>Gleicher Wein, andere Welt</h2>
+        <p>Ein gutes Etikett entsteht nicht aus Vorschriften allein. Wer in Asien verkaufen will, muss verstehen, wie dort verhandelt, getrunken, geschenkt und geschmeckt wird. Hier die wichtigsten Unterschiede auf einen Blick.</p>
+      </div>
+      <div class="cult-nav">
+        <a href="#k-a"><b>A</b>Geschäftskultur allgemein</a>
+        <a href="#k-b"><b>B</b>Trinkkultur &amp; Getränke</a>
+        <a href="#k-c"><b>C</b>Geschmack nach Markt</a>
+        <a href="#k-d"><b>D</b>Was das fürs Etikett heißt</a>
+        <a href="#k-e"><b>E</b>Pakete</a>
+      </div>
+      <div class="legend"><span class="star" aria-hidden="true">*</span> = Vertiefung zum Nachlesen – einfach anklicken</div>
+
+      <!-- A -->
+      <div class="block" id="k-a">
+        <div class="block-h"><span class="k">A</span><h3>Geschäftskultur: Europa und Asien im Vergleich</h3></div>
+        <p class="sub">Allgemeine Tendenzen, keine starren Regeln. Asien ist kein einheitlicher Raum – aber diese Muster begegnen deutschen Weingütern immer wieder.</p>
+        <div class="tscroll"><table class="ct">
+          <thead><tr><th>Thema</th><th class="eu">Europa / Deutschland<small>so sind wir es gewohnt</small></th><th class="as">Asien<small>China · Japan · Korea · Südostasien</small></th></tr></thead>
+          <tbody>
+            <tr><th>Kommunikation <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Direkt, klar, „Nein“ heißt Nein</td><td class="as">Indirekt und kontextreich; „Ja“ bedeutet oft nur „Ich habe verstanden“</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Ein direktes „Nein“ gilt vielerorts als unhöflich. Signale wie „Das ist schwierig“, „Wir prüfen das“ oder langes Schweigen bedeuten häufig eine Absage. In Japan spricht man von <span class="cjk">空気を読む</span> – „die Luft lesen“. Tipp: Nachfragen offen formulieren und Entscheidungen schriftlich zusammenfassen.</td></tr>
+            <tr><th>Beziehung vs. Vertrag <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Der Vertrag steht im Mittelpunkt, Beziehung kommt danach</td><td class="as">Erst Vertrauen und Beziehung, dann das Geschäft</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> In China heißt das Netzwerk aus gegenseitigem Vertrauen <span class="cjk">关系</span> (Guanxi). Mehrere persönliche Treffen, gemeinsame Essen und eine Empfehlung durch Dritte sind oft wichtiger als das beste Angebot. Genau hier hilft ein bekannter Vermittler wie Meininger: Er bringt das Vertrauen mit.</td></tr>
+            <tr><th>Hierarchie <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Flach, jeder darf mitreden</td><td class="as">Senioritätsprinzip, Entscheidungen fallen oben</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Wer im Meeting am meisten redet, entscheidet nicht unbedingt. Begrüßung, Sitzordnung und Ansprache folgen dem Rang. Schicken Sie zu wichtigen Terminen eine Person mit passendem Titel (z. B. Inhaber oder Geschäftsführer) – das signalisiert Wertschätzung.</td></tr>
+            <tr><th>Gesicht wahren <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Offene Kritik gilt als ehrlich und effizient</td><td class="as">Niemanden öffentlich bloßstellen – Kritik nur unter vier Augen</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Das „Gesicht“ (<span class="cjk">面子</span>, Mianzi) ist sozialer Status und Ansehen. Wer einen Partner vor anderen korrigiert, beschädigt die Beziehung nachhaltig. Auch Lob vor anderen wirkt stark – zum Beispiel, wenn ein Importeur öffentlich als „offizieller Partner“ vorgestellt wird.</td></tr>
+            <tr><th>Tempo <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Planbar, Entscheidungen in festen Schritten</td><td class="as">Entscheidung dauert – danach geht es sehr schnell</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> In Japan wird intern abgestimmt (<span class="cjk">根回し</span>, Nemawashi), bevor eine Zusage kommt. In China kann es nach der Zusage dagegen sehr schnell gehen – Muster, Preise und Mengen sollten dann sofort verfügbar sein. Deshalb zeigt die Plattform Lieferzeit und Exportmenge direkt im Profil.</td></tr>
+            <tr><th>Visitenkarten <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Beiläufig, oft nur digital</td><td class="as">Ein Ritual – mit beiden Händen überreichen</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Karte mit beiden Händen und der Schrift zum Gegenüber überreichen, kurz betrachten, nicht sofort einstecken und nie beschreiben. Zweisprachige Karten (Deutsch/Englisch auf der einen, Landessprache auf der anderen Seite) machen einen sehr guten Eindruck.</td></tr>
+            <tr><th>Geschenke <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Zurückhaltend, eher unüblich</td><td class="as">Wichtiger Teil der Beziehung – Verpackung zählt</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Wein ist in China eines der beliebtesten Geschenke, besonders zum Neujahrsfest und Mondfest. Die Verpackung ist Teil des Geschenks. Vermeiden: Uhren (klingt wie „Lebensende begleiten“), Messer, Vierer-Sets. In Japan wird ein Geschenk oft zuerst höflich abgelehnt und nicht sofort geöffnet.</td></tr>
+            <tr><th>Farben &amp; Zahlen <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Weiß = rein, Schwarz = edel; Zahlen ohne Bedeutung</td><td class="as">Rot = Glück, Weiß = Trauer (China); 4 = Unglück, 8 = Glück</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Die 4 klingt auf Chinesisch, Japanisch und Koreanisch ähnlich wie „Tod“. Viele Gebäude haben keinen 4. Stock. Die 8 klingt in China wie „Wohlstand“ – Preise wie 88 oder 188 wirken positiv. Gold steht für Wert, Grün in manchen Zusammenhängen in China für Untreue (grüner Hut) – bei Kapseln und Hüten auf Etiketten beachten.</td></tr>
+            <tr><th>Kanäle <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">E-Mail, Telefon, Messe</td><td class="as">Messenger: WeChat, LINE, KakaoTalk, WhatsApp</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Wer in China nur per E-Mail erreichbar ist, wird oft übersehen. WeChat ist dort zugleich Chat, Visitenkarte, Bezahlsystem und Shop. Ein QR-Code auf Messeständen, Visitenkarten – und im Profil auf der Plattform – ist Standard.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- B -->
+      <div class="block" id="k-b">
+        <div class="block-h"><span class="k">B</span><h3>Trinkkultur &amp; Getränke: Wein, Bier, Spirituosen</h3></div>
+        <p class="sub">Wein konkurriert in Asien mit starken eigenen Getränketraditionen. Wer sie kennt, positioniert deutschen Wein richtig.</p>
+        <div class="tscroll"><table class="ct">
+          <thead><tr><th>Thema</th><th class="eu">Europa / Deutschland</th><th class="as">Asien</th></tr></thead>
+          <tbody>
+            <tr><th>Rolle des Weins <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Alltagsgetränk und Genuss zum Essen</td><td class="as">Prestige, Geschenk und Statussymbol</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Wein gilt vielerorts als „westlich, modern, gebildet“. Gekauft wird oft für andere – als Geschenk oder für Geschäftsessen. Herkunft, Marke, Auszeichnungen und eine hochwertige Aufmachung zählen daher stärker als die Rebsorte.</td></tr>
+            <tr><th>Anstoßen &amp; Einschenken <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Jeder schenkt sich selbst nach; Augenkontakt beim Anstoßen</td><td class="as">Man schenkt den anderen ein, nie sich selbst; Rangordnung beachten</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> China: <span class="cjk">干杯</span> (Ganbei) heißt wörtlich „trockenes Glas“ – austrinken. Das eigene Glas beim Anstoßen tiefer halten als das des Ranghöheren. Korea: Glas mit beiden Händen annehmen, vor Älteren beim Trinken leicht abwenden. Japan: Erst trinken, wenn alle eingeschenkt haben – „<span class="cjk">乾杯</span>“ (Kanpai).</td></tr>
+            <tr><th>Trinkanlass <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Privat, Restaurant, Weinprobe</td><td class="as">Geschäftsessen, Bankett, Feiertage, Karaoke</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Gemeinsames Trinken ist in China, Korea und Japan ein Teil des Geschäftslebens. Die wichtigsten Verkaufszeiten sind Chinesisches Neujahr, Mondfest (China, Korea: Chuseok) und das Jahresende mit Geschenk- und Feiersaison in Japan.</td></tr>
+            <tr><th>Starke Konkurrenz <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Bier, Schnaps, Sekt</td><td class="as">Baijiu · Sake &amp; Shochu · Soju &amp; Makgeolli · Whisky · Bier</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> <b>China:</b> Baijiu (<span class="cjk">白酒</span>) ist das Bankettgetränk Nr. 1. <b>Japan:</b> Sake, Shochu und Whisky, beliebt als „Highball“ mit Soda. <b>Korea:</b> Soju (<span class="cjk">소주</span>), oft gemischt mit Bier als „Somaek“. <b>Indien:</b> Whisky ist das größte Spirituosen-Segment. <b>Vietnam/Thailand:</b> Bier dominiert. Wein wächst in allen Märkten – vor allem bei Jüngeren, Frauen und in Städten.</td></tr>
+            <tr><th>Spirituosen <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Digestif, Cocktail-Bar</td><td class="as">Zum Essen, als Statusgetränk, als Geschenk</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Für deutsche Erzeuger interessant: Obstbrände und Kräuterliköre werden als „Premium aus Europa“ wahrgenommen. Auch Sekt und alkoholfreie Weine haben Chancen – letztere besonders in Märkten mit strengen Alkoholregeln oder bei Gästen, die keinen Alkohol trinken.</td></tr>
+            <tr><th>Verträglichkeit <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Höherer Alkohol meist kein Thema</td><td class="as">Leichtere Weine mit weniger Alkohol sind ein Vorteil</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> Ein großer Teil der Menschen in Ostasien baut Alkohol langsamer ab (Enzymvariante ALDH2, „Asian Flush“). Das ist eine Chance für deutsche Weine: Ein Riesling mit 8–12 % Alkohol ist leichter als viele Weine aus Übersee – ein Verkaufsargument, das man aussprechen sollte.</td></tr>
+            <tr><th>Einkauf <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Weinhandel, Supermarkt, Weingut</td><td class="as">E-Commerce, Live-Shopping, Convenience-Stores, Hotels</td></tr>
+            <tr class="more" hidden><td colspan="3"><b>Vertiefung:</b> In China wird viel über Online-Plattformen und Live-Streams verkauft, in Korea stark über Convenience-Ketten, in Südostasien über Hotels und Restaurants. Das Etikett muss deshalb auch als kleines Bild auf dem Handy funktionieren.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- C -->
+      <div class="block" id="k-c">
+        <div class="block-h"><span class="k">C</span><h3>Geschmack nach Markt</h3></div>
+        <p class="sub">Tendenzen aus Markterfahrung – die tatsächlichen Vorlieben testet Meininger mit lokalen Importeuren und Kunden.</p>
+        <div class="tscroll"><table class="ct" style="min-width:980px">
+          <thead><tr><th></th><th class="eu">Deutschland<small>Referenz</small></th><th class="as">🇨🇳 China</th><th class="as">🇯🇵 Japan</th><th class="as">🇰🇷 Südkorea</th><th class="as">🇮🇳 Indien</th><th class="as">🌏 Südostasien<small>SG · TH · VN</small></th></tr></thead>
+          <tbody>
+            <tr><th>Bevorzugter Stil <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Weiß und Rot, trocken</td><td>Rot dominiert, kräftig und weich</td><td>Fein und elegant, viel Weißwein</td><td>Rot und Sekt, fruchtig</td><td>Rot, leicht und fruchtig</td><td>Frisch: Weiß, Rosé, Sekt</td></tr>
+            <tr class="more" hidden><td colspan="7"><b>Vertiefung:</b> In China steht Rot für Glück und gilt als gesund – Rotwein hat einen Großteil des Marktes. Für deutsche Weißweine ist das eine Nische mit wenig Konkurrenz. In Südostasien sprechen Hitze und Küche für kühle, frische Weine.</td></tr>
+            <tr><th>Süße</th><td class="eu">Trocken bevorzugt</td><td>Leicht süß beliebt bei Einsteigern</td><td>Trocken bis feinherb</td><td>Süßlich-fruchtig beliebt</td><td>Halbtrocken</td><td>Feinherb bis halbtrocken</td></tr>
+            <tr><th>Säure</th><td class="eu">Wird geschätzt</td><td>Eher zurückhaltend</td><td>Geschätzt, wenn fein</td><td>Mittel</td><td>Eher mild</td><td>Erfrischend willkommen</td></tr>
+            <tr><th>Küche <button class="star" aria-expanded="false" aria-label="Vertiefung">*</button></th><td class="eu">Fleisch, Käse, Spargel</td><td>Würzig, ölig, scharf (Sichuan), süß-sauer</td><td>Umami, Fisch, Sushi, Tempura</td><td>Scharf, fermentiert (Kimchi), BBQ</td><td>Gewürze, Curry, Masala</td><td>Kräuter, Chili, Kokos, Fischsauce</td></tr>
+            <tr class="more" hidden><td colspan="7"><b>Vertiefung:</b> Restsüße mildert Schärfe – deshalb passen feinherbe und halbtrockene Rieslinge hervorragend zu scharfer asiatischer Küche. Gerbstoffreiche Rotweine verstärken dagegen Schärfe und Fischaromen. Eine Speiseempfehlung auf dem Rücketikett ist eines der stärksten Verkaufsargumente.</td></tr>
+            <tr><th>Chance für deutschen Wein</th><td class="eu">–</td><td><b>Spätburgunder</b>, feinherber Riesling, Sekt als Geschenk</td><td><b>Trockener Riesling</b>, Silvaner, Sekt</td><td><b>Feinherber Riesling</b>, Sekt, Rosé</td><td><b>Riesling halbtrocken</b>, Gewürztraminer</td><td><b>Riesling</b>, Rosé, Sekt</td></tr>
+            <tr><th>Wichtigstes Kaufsignal</th><td class="eu">Rebsorte, Lage, Winzer</td><td>Herkunft, Medaille, Preis, Verpackung</td><td>Qualität, Handwerk, Empfehlung</td><td>Design, Trend, Bewertungen</td><td>Marke, internationaler Ruf</td><td>Herkunft „Europa“, Empfehlung im Restaurant</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- D -->
+      <div class="block" id="k-d">
+        <div class="block-h"><span class="k">D</span><h3>Was das für Ihr Etikett bedeutet</h3></div>
+        <div class="dd">
+          <div class="do"><h4>So gewinnt das Etikett</h4><ul>
+            <li>Name des Weins auch in Landessprache (z. B. <span style="font-family:var(--cjk)">雷司令</span> = Riesling)</li>
+            <li>Herkunft „Germany“ groß und klar zeigen</li>
+            <li>Medaillen und Punkte gut sichtbar platzieren</li>
+            <li>Speiseempfehlung zur lokalen Küche</li>
+            <li>QR-Code zum mehrsprachigen Weinprofil</li>
+            <li>Geschenkverpackung für Feiertage mitdenken</li>
+            <li>Auf dem Handy-Foto noch lesbar</li>
+          </ul></div>
+          <div class="dont"><h4>Das kostet Verkäufe</h4><ul>
+            <li>Fraktur und verschnörkelte Schrift – in Asien kaum lesbar</li>
+            <li>Lange deutsche Lagennamen ohne Erklärung</li>
+            <li>Überwiegend Weiß/Schwarz für den chinesischen Geschenkmarkt</li>
+            <li>Die Zahl 4 in Preis, Set-Größe oder Design</li>
+            <li>Werbliche Aussagen in Thailand (strenges Alkoholgesetz)</li>
+            <li>Rücketikett-Aufkleber, der Original-Angaben unsauber überdeckt</li>
+            <li>Ungeschützter chinesischer Markenname</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- E -->
+      <div class="block" id="k-e">
+        <div class="block-h"><span class="k">E</span><h3>Etiketten-Pakete für Weingüter</h3></div>
+        <p class="sub">Preis-Ideen für die Gründungsphase, zzgl. MwSt.</p>
+        <div class="pk">
+          <div><h4>Basis</h4><div class="p">290 € <small>/ Markt</small></div><ul><li>1 Zielmarkt</li><li>3 KI-Designentwürfe</li><li>Text für das Pflicht-Rücketikett</li><li>Prüfung durch Meininger</li></ul><a href="#preise" class="btn btn-s">Basis wählen</a></div>
+          <div class="hl"><h4>Plus</h4><div class="p">790 € <small>/ 3 Märkte</small></div><ul><li>3 Zielmärkte nach Wahl</li><li>3 KI-Entwürfe je Markt</li><li>Pflicht-Rücketiketten</li><li>Feedback von 5 Importeuren</li><li>Druckfertige Dateien</li></ul><a href="#preise" class="btn btn-p">Plus wählen</a></div>
+          <div><h4>Premium</h4><div class="p">1.880 € <small>/ alle 7 Märkte</small></div><ul><li>Alle 7 Märkte</li><li>Test mit Kundenpanel vor Ort</li><li>Prüfung chinesischer Markenname</li><li>Geschenkverpackung-Entwurf</li><li>Persönliche Beratung</li></ul><a href="#preise" class="btn btn-s">Premium wählen</a></div>
+        </div>
+      </div>
     </div>
 
     <div class="lbl-foot">
@@ -653,13 +835,17 @@ function showLbl(k){
 }
 document.querySelectorAll('.lbl').forEach(b=>b.addEventListener('click',()=>showLbl(b.dataset.m)));
 showLbl('cn');
+document.querySelectorAll('.star[aria-expanded]').forEach(b=>b.addEventListener('click',()=>{
+  const r=b.closest('tr').nextElementSibling; if(!r||!r.classList.contains('more'))return;
+  r.hidden=!r.hidden; b.setAttribute('aria-expanded',String(!r.hidden)); b.classList.toggle('open',!r.hidden);
+}));
 </script>
 
 <!-- PREIS -->
 <section id="preise" class="pricing">
   <div class="wrap grid">
     <div class="sec-head" style="margin-bottom:0">
-      <div class="eyebrow">For Wineries</div>
+      <div class="eyebrow"><span class="no">06</span>For Wineries</div>
       <h2 style="color:#fff">Ein Wein. Ein Preis. Ein Zugang zu Asien.</h2>
       <p>Ohne eigene Exportabteilung, ohne Messestand in Shanghai: Das Weingut reicht ein, die Plattform übernimmt Bewertung, Übersetzung und Präsentation gegenüber Importeuren.</p>
       <p style="margin-top:24px;font:14px var(--sans);color:#9a9a9a">Erste Verkostung: Frühjahr 2027 · Anmeldeschluss folgt</p>
@@ -686,7 +872,7 @@ showLbl('cn');
 <section id="events">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Events</div>
+      <div class="eyebrow"><span class="no">07</span>Events</div>
       <h2>Begegnungen, die zu Aufträgen werden</h2>
     </div>
     <div class="events">
@@ -702,7 +888,7 @@ showLbl('cn');
   <div class="wrap contact">
     <div>
       <div class="sec-head" style="margin-bottom:32px">
-        <div class="eyebrow">Kontakt · 联系我们 · お問い合わせ · 문의</div>
+        <div class="eyebrow"><span class="no">08</span>Kontakt · 联系我们 · お問い合わせ · 문의</div>
         <h2>Sprechen Sie mit uns – auf Ihrem Kanal</h2>
         <p>Asiatische Geschäftspartner kommunizieren über Messenger. Wir auch.</p>
       </div>
